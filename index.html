@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Interactiva · U5 Introducción a la estadística inferencial · IEFPI</title>
+<meta name="description" content="Guía interactiva docente del Módulo III, Unidad 5 del Diplomado 021-26 IEFPI: Introducción a la estadística inferencial. Estimación de parámetros, intervalos de confianza, prueba de hipótesis, errores tipo I y II con Claude y Julius AI. Incluye simuladores y el taller NexoRetail." />
+<meta name="author" content="Instituto en Educación y Formación Profesional Integral (IEFPI)" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --azul: #1F4E79;
+  --azul-dk: #0F2A55;
+  --azul-deep: #081B3D;
+  --mid: #2E75B6;
+  --ltblue: #D5E3F0;
+  --cream: #EBF3FA;
+  --paper: #F4EEE2;
+  --paper-warm: #F8F2E4;
+  --green: #E2EFDA;
+  --green-dk: #385723;
+  --green-deep: #1F3D14;
+  --amber: #FFF2CC;
+  --amber-dk: #B5641E;
+  --amber-deep: #7A4310;
+  --red-bg: #FCE4DC;
+  --red-dk: #9C2B22;
+  --accent: #C8923D;
+  --accent-dk: #A06E1F;
+  --grey: #5F5E5A;
+  --border: #BDD0E0;
+  --purple: #5B4A8A;
+  --purple-bg: #ECE5F5;
+  --ink: #1A1B1E;
+  --ink-soft: #4A4D55;
+  --white: #FFFFFF;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31, 78, 121, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 146, 61, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(31, 78, 121, 0.03) 0%, transparent 55%),
+    #FAFAF7;
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* TOPBAR */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(15, 42, 85, 0.15);
+}
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 14px; }
+.topbar-logo { height: 40px; width: 40px; object-fit: contain; background: rgba(255,255,255,0.12); border-radius: 50%; padding: 3px; }
+.topbar-text { display: flex; flex-direction: column; line-height: 1.2; }
+.topbar-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.topbar-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); }
+.topbar-cta { display: flex; gap: 16px; font-size: 13px; }
+.topbar-cta a {
+  color: var(--ltblue);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+.topbar-cta a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.topbar-cta a.primary { background: var(--accent); color: var(--azul-dk); font-weight: 600; }
+.topbar-cta a.primary:hover { background: #D9A655; color: var(--azul-deep); }
+
+/* HERO */
+.hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 32px 56px;
+  position: relative;
+}
+.hero::before {
+  content: "1.5";
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 280px;
+  font-weight: 300;
+  color: var(--azul-dk);
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::after { content: ""; flex: 0 0 80px; height: 1px; background: var(--accent); }
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--azul-dk);
+  margin-bottom: 28px;
+  max-width: 920px;
+}
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent-dk); }
+.hero-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 760px;
+  letter-spacing: -0.005em;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hero-meta-value { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 600; color: var(--azul-dk); }
+
+/* LAYOUT */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.sidenav { position: sticky; top: 100px; padding-top: 32px; }
+.sidenav-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.sidenav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.sidenav-list a {
+  display: block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidenav-list a:hover {
+  color: var(--azul-dk);
+  border-left-color: var(--accent);
+  background: rgba(200, 146, 61, 0.05);
+}
+.sidenav-list a.active {
+  color: var(--azul-dk);
+  border-left-color: var(--azul-dk);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .sidenav { display: none; }
+}
+
+.section { margin-bottom: 80px; scroll-margin-top: 100px; }
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--azul-dk);
+  margin-bottom: 12px;
+}
+.section-title em { font-style: italic; color: var(--accent-dk); font-weight: 400; }
+.section-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 32px;
+  letter-spacing: -0.005em;
+}
+h3.subsection {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 40px;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+h4.minor {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+p { margin-bottom: 16px; text-align: justify; hyphens: auto; }
+p strong { color: var(--azul-dk); font-weight: 600; }
+em.accent { color: var(--accent-dk); font-style: italic; font-weight: 500; }
+ul, ol { margin: 0 0 20px 24px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.6; }
+ul li::marker { color: var(--accent); }
+
+/* CAJAS */
+.callout, .concept, .note, .warn, .error {
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.callout { background: var(--paper); border-left: 5px solid var(--accent); }
+.concept { background: var(--ltblue); border-left: 5px solid var(--azul); }
+.note { background: var(--green); border-left: 5px solid var(--green-dk); }
+.warn { background: var(--amber); border-left: 5px solid var(--amber-dk); }
+.error { background: var(--red-bg); border-left: 5px solid var(--red-dk); }
+.callout-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+.concept .callout-title { color: var(--azul-deep); }
+.note .callout-title { color: var(--green-deep); }
+.warn .callout-title { color: var(--amber-deep); }
+.error .callout-title { color: var(--red-dk); }
+.callout p, .concept p, .note p, .warn p, .error p { margin-bottom: 10px; }
+.callout p:last-child, .concept p:last-child, .note p:last-child, .warn p:last-child, .error p:last-child { margin-bottom: 0; }
+
+/* TABLAS */
+.tbl-wrap { overflow-x: auto; margin: 24px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:last-child td { border-bottom: none; }
+td strong { color: var(--azul-dk); }
+td code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--cream);
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--azul-deep);
+}
+
+/* BIG NUMBER */
+.bignum {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 32px;
+  border-radius: 8px;
+  margin: 24px 0;
+  text-align: center;
+  border-left: 5px solid var(--accent);
+}
+.bignum-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.bignum-value {
+  font-family: 'Fraunces', serif;
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.bignum-context { font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--ltblue); line-height: 1.5; }
+
+/* STATS ROW (cuatro o tres stats en línea) */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.stats-row.three { grid-template-columns: repeat(3, 1fr); }
+.stats-row.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) {
+  .stats-row, .stats-row.three, .stats-row.two { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .stats-row, .stats-row.three, .stats-row.two { grid-template-columns: 1fr; }
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 18px 18px 16px;
+  text-align: center;
+}
+.stat-card.azul { border-top-color: var(--azul); }
+.stat-card.verde { border-top-color: var(--green-dk); }
+.stat-card.ambar { border-top-color: var(--amber-dk); }
+.stat-card.rojo { border-top-color: var(--red-dk); }
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.stat-card.azul .stat-label { color: var(--azul); }
+.stat-card.verde .stat-label { color: var(--green-dk); }
+.stat-card.ambar .stat-label { color: var(--amber-dk); }
+.stat-card.rojo .stat-label { color: var(--red-dk); }
+.stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-context { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+
+/* CHAIN-FLOW (5 ó 7 eslabones horizontales) */
+.chain-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 24px;
+  margin: 28px 0;
+  box-shadow: 0 4px 16px rgba(15, 42, 85, 0.08);
+}
+.chain-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.chain-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+.chain-flow.three { grid-template-columns: repeat(3, 1fr); }
+.chain-flow.seven { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+@media (max-width: 900px) {
+  .chain-flow, .chain-flow.three, .chain-flow.seven { grid-template-columns: 1fr; }
+}
+.chain-link {
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 16px 14px;
+  text-align: center;
+  position: relative;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 130px;
+}
+.chain-flow.seven .chain-link { padding: 12px 8px; min-height: 120px; }
+.chain-link:hover { border-color: var(--accent); background: var(--paper-warm); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(200, 146, 61, 0.15); }
+.chain-link-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.chain-link-name {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.chain-flow.seven .chain-link-name { font-size: 14px; }
+.chain-link-ex {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  font-style: italic;
+}
+.chain-flow.seven .chain-link-ex { font-size: 10.5px; }
+.chain-arrow {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+  z-index: 2;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .chain-arrow { display: none; }
+}
+.chain-link:last-child .chain-arrow { display: none; }
+
+/* DUAL-GRID (smart-cards / dos cards comparativos) */
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+@media (max-width: 700px) { .dual-grid { grid-template-columns: 1fr; } }
+.smart-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 24px;
+  position: relative;
+}
+.smart-card.left { border-color: var(--azul); }
+.smart-card.right { border-color: var(--accent); }
+.smart-card.red-card { border-color: var(--red-dk); }
+.smart-card.green-card { border-color: var(--green-dk); }
+.smart-card-badge {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.smart-card.left .smart-card-badge { background: var(--azul); color: var(--white); }
+.smart-card.right .smart-card-badge { background: var(--accent); color: var(--azul-dk); }
+.smart-card.red-card .smart-card-badge { background: var(--red-dk); color: var(--white); }
+.smart-card.green-card .smart-card-badge { background: var(--green-dk); color: var(--white); }
+.smart-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin: 6px 0 10px 0;
+  letter-spacing: -0.015em;
+}
+.smart-card p { font-size: 13.5px; line-height: 1.55; margin-bottom: 10px; color: var(--ink); }
+.smart-card p:last-child { margin-bottom: 0; }
+.smart-card p strong { color: var(--azul-dk); }
+.smart-card ul { margin: 8px 0 0 18px; }
+.smart-card ul li { font-size: 13px; margin-bottom: 5px; line-height: 1.5; }
+.smart-card .smart-card-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--azul-dk);
+  background: var(--cream);
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.smart-card.green-card .smart-card-tag { background: var(--green); color: var(--green-deep); }
+.smart-card.red-card .smart-card-tag { background: var(--red-bg); color: var(--red-dk); }
+
+/* QUAD-GRID (4 cards lado a lado: funciones cardinales) */
+.quad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+@media (max-width: 900px) { .quad-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .quad-grid { grid-template-columns: 1fr; } }
+.func-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 18px 18px;
+  border-top: 4px solid var(--azul);
+}
+.func-card:nth-child(2) { border-top-color: var(--mid); }
+.func-card:nth-child(3) { border-top-color: var(--accent); }
+.func-card:nth-child(4) { border-top-color: var(--green-dk); }
+.func-card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.func-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+.func-card-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+
+/* PILARES — 7 CARDS COMPACTAS DESPLEGABLES */
+.pilares-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+@media (max-width: 700px) { .pilares-grid { grid-template-columns: 1fr; } }
+.pilar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+  position: relative;
+  border-left: 4px solid var(--accent);
+}
+.pilar-card.featured {
+  grid-column: 1 / -1;
+  background: var(--paper-warm);
+  border-left-color: var(--azul-dk);
+}
+.pilar-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.pilar-num {
+  font-family: 'Fraunces', serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  font-style: italic;
+}
+.pilar-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.015em;
+  flex: 1;
+}
+.pilar-eng {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pilar-idea {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+.pilar-card .pilar-ex { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 8px; }
+.pilar-card .pilar-ex strong { color: var(--azul-dk); }
+.pilar-modulo {
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-dk);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* PULL QUOTE (cita destacada) */
+.pull-quote {
+  margin: 36px 0;
+  padding: 28px 36px 28px 56px;
+  position: relative;
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  border-radius: 8px;
+  border-left: 5px solid var(--accent);
+}
+.pull-quote::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  font-family: 'Fraunces', serif;
+  font-size: 120px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  opacity: 0.6;
+}
+.pull-quote p {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+.pull-quote-attr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* SIMULADOR DE TAMAÑO MUESTRAL */
+.sim-wrap {
+  background: var(--white);
+  border: 2px solid var(--azul-dk);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 28px 0;
+  position: relative;
+  box-shadow: 0 6px 28px rgba(15, 42, 85, 0.10);
+}
+.sim-wrap::before {
+  content: "SIMULADOR INTERACTIVO";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--azul-dk);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.sim-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin: 8px 0 6px 0;
+  letter-spacing: -0.015em;
+}
+.sim-subtitle { font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; line-height: 1.55; }
+.sim-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  background: var(--paper-warm);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+@media (max-width: 700px) { .sim-controls { grid-template-columns: 1fr; } }
+.sim-control { display: flex; flex-direction: column; gap: 6px; }
+.sim-control-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-dk);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sim-control-value {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--accent-dk);
+  font-weight: 600;
+  font-style: italic;
+}
+.sim-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--azul-dk);
+  cursor: pointer;
+}
+.sim-control input[type="range"]::-webkit-slider-thumb { background: var(--azul-dk); }
+.sim-control-hint { font-size: 11px; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; }
+
+.sim-viz {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+}
+.sim-viz-svg { width: 100%; height: auto; display: block; }
+.sim-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media (max-width: 700px) { .sim-results-grid { grid-template-columns: 1fr 1fr; } }
+.sim-result-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--azul);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+}
+.sim-result-card.accent { border-top-color: var(--accent); }
+.sim-result-card.green-r { border-top-color: var(--green-dk); }
+.sim-result-card.red-r { border-top-color: var(--red-dk); }
+.sim-result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.sim-result-value {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.sim-result-formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.sim-explanation {
+  background: var(--ltblue);
+  border-left: 3px solid var(--azul);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+  color: var(--azul-deep);
+  line-height: 1.6;
+}
+.sim-explanation strong { color: var(--azul-dk); font-weight: 700; }
+.sim-quick-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.sim-quick-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  border: 1.5px solid var(--azul-dk);
+  background: var(--white);
+  color: var(--azul-dk);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+.sim-quick-btn:hover { background: var(--azul-dk); color: var(--white); }
+.sim-quick-btn.active { background: var(--accent); color: var(--azul-dk); border-color: var(--accent); }
+
+/* CALCULADORA DE TAMAÑO MUESTRAL */
+.calc-wrap {
+  background: var(--paper-warm);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin: 28px 0;
+  position: relative;
+}
+.calc-wrap::before {
+  content: "CALCULADORA";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.calc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin: 8px 0 6px 0;
+  letter-spacing: -0.015em;
+}
+.calc-formula {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  text-align: center;
+  margin: 16px 0 18px;
+  letter-spacing: 0.05em;
+}
+.calc-formula em { color: var(--accent); font-style: normal; font-weight: 700; }
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+.calc-input-group {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.calc-input-group label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-dk);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.calc-input-group select, .calc-input-group input {
+  width: 100%;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+.calc-input-group select:focus, .calc-input-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--white);
+}
+.calc-result {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+  border-left: 5px solid var(--accent);
+}
+.calc-result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.calc-result-value {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.calc-result-unit { font-size: 16px; color: var(--ltblue); font-style: italic; }
+.calc-result-detail { font-size: 13px; color: var(--ltblue); margin-top: 10px; line-height: 1.5; }
+
+/* DIANAS SVG */
+.dianas-stage {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.dianas-stage-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.dianas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 880px) { .dianas-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .dianas-grid { grid-template-columns: 1fr; } }
+.diana-card {
+  background: var(--paper-warm);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.diana-card:hover:not(.bloqueada) { border-color: var(--accent); transform: translateY(-2px); }
+.diana-card.seleccionada { border-color: var(--azul-dk); background: var(--white); box-shadow: 0 0 0 3px rgba(15,42,85,0.10); }
+.diana-card.correcta { border-color: var(--green-dk); background: var(--green); }
+.diana-card.incorrecta { border-color: var(--red-dk); background: var(--red-bg); }
+.diana-svg { width: 100%; max-width: 130px; height: auto; margin: 0 auto 10px; display: block; }
+.diana-titulo {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 4px;
+}
+.diana-desc { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.04em; line-height: 1.4; font-family: 'JetBrains Mono', monospace; }
+.diana-answer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: none;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+}
+.diana-card.bloqueada .diana-answer { display: block; }
+.diana-answer strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--green-dk);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+.diana-card.incorrecta .diana-answer strong { color: var(--red-dk); }
+.dianas-opciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* EJERCICIOS */
+.exercise {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(200, 146, 61, 0.08);
+}
+.exercise::before {
+  content: "EJERCICIO";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.exercise-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-dk);
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.exercise-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.exercise-instructions {
+  background: var(--cream);
+  border-left: 3px solid var(--azul);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.exercise-instructions strong { color: var(--azul-dk); }
+.exercise-actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+.btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+.btn-primary { background: var(--azul-dk); color: var(--white); }
+.btn-primary:hover { background: var(--azul-deep); transform: translateY(-1px); }
+.btn-secondary { background: var(--accent); color: var(--azul-dk); }
+.btn-secondary:hover { background: #D9A655; }
+.btn-ghost { background: transparent; color: var(--azul-dk); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--paper); border-color: var(--azul); }
+.feedback-box { margin-top: 16px; padding: 16px 20px; border-radius: 6px; font-size: 14px; display: none; line-height: 1.6; }
+.feedback-box.show { display: block; animation: slideIn 0.3s ease; }
+.feedback-box.success { background: var(--green); border-left: 4px solid var(--green-dk); color: var(--green-deep); }
+.feedback-box.warning { background: var(--amber); border-left: 4px solid var(--amber-dk); color: var(--amber-deep); }
+.feedback-box.info { background: var(--ltblue); border-left: 4px solid var(--azul); color: var(--azul-deep); }
+.feedback-box.danger { background: var(--red-bg); border-left: 4px solid var(--red-dk); color: var(--red-dk); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* MATCH (emparejar pilares) */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 700px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.match-item {
+  background: var(--paper-warm);
+  border: 1.5px solid var(--border);
+  padding: 11px 14px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.55;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.match-item:hover:not(.acertado) { border-color: var(--accent); background: var(--white); }
+.match-item.seleccionado { border-color: var(--azul-dk); background: var(--cream); box-shadow: 0 0 0 3px rgba(15,42,85,0.10); }
+.match-item.acertado { border-color: var(--green-dk); background: var(--green); cursor: default; color: var(--green-deep); font-weight: 500; }
+.match-item.fallado { border-color: var(--red-dk); background: var(--red-bg); animation: shake 0.4s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+.match-pilar { font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; font-weight: 600; }
+.match-status {
+  margin-top: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.match-status.right { color: var(--green-dk); font-weight: 600; }
+.match-status.wrong { color: var(--red-dk); font-weight: 600; }
+
+/* QUIZ */
+.quiz-item {
+  background: var(--paper-warm);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.quiz-q {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: left;
+}
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opts.row { flex-direction: row; flex-wrap: wrap; }
+.quiz-opts.row .quiz-opt { flex: 1; min-width: 200px; }
+.quiz-opt {
+  text-align: left;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--ink);
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--paper); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.right { background: var(--green); border-color: var(--green-dk); color: var(--green-deep); font-weight: 500; }
+.quiz-opt.wrong { background: var(--red-bg); border-color: var(--red-dk); color: var(--red-dk); }
+.quiz-fb {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: none;
+}
+.quiz-fb.show { display: block; }
+.quiz-fb.right { background: var(--green); color: var(--green-deep); border-left: 3px solid var(--green-dk); }
+.quiz-fb.wrong { background: var(--red-bg); color: var(--red-dk); border-left: 3px solid var(--red-dk); }
+
+/* FOOTER */
+.footer {
+  background: var(--azul-deep);
+  color: var(--ltblue);
+  padding: 56px 0 32px;
+  border-top: 4px solid var(--accent);
+}
+.footer-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-brand-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.footer-logo { height: 60px; width: 60px; object-fit: contain; background: rgba(255,255,255,0.10); border-radius: 50%; padding: 4px; }
+.footer-brand-text { display: flex; flex-direction: column; }
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.footer-brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.footer-desc { font-size: 13.5px; color: var(--ltblue); opacity: 0.85; line-height: 1.6; max-width: 360px; }
+.footer-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.footer-section ul { list-style: none; margin: 0; padding: 0; }
+.footer-section li { margin-bottom: 8px; }
+.footer-section a { color: var(--ltblue); text-decoration: none; font-size: 13.5px; transition: color 0.2s ease; }
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(213, 227, 240, 0.15);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ltblue);
+  opacity: 0.7;
+  line-height: 1.6;
+}
+.footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent); color: var(--azul-dk); }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero::before { font-size: 180px; top: 60px; }
+  .main { padding: 0 24px 60px; }
+  .section { margin-bottom: 56px; }
+  .callout, .concept, .note, .warn, .error { padding: 18px 20px; }
+  .exercise, .sim-wrap, .calc-wrap { padding: 24px 20px; }
+  .topbar-cta a:not(.primary) { display: none; }
+  .bignum-value { font-size: 48px; }
+  .pull-quote { padding: 24px 28px 24px 40px; }
+  .pull-quote::before { font-size: 80px; }
+  .pull-quote p { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== BASEROW FIELD TYPES TABLE (rica, con categorías de color) ===== */
+.fieldtypes-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 28px 0;
+  box-shadow: 0 4px 16px rgba(15, 42, 85, 0.06);
+}
+.fieldtypes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.ft-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.ft-legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.ft-cat-basico { background: #2E75B6; }
+.ft-cat-seleccion { background: #C8923D; }
+.ft-cat-fecha { background: #5B8A3C; }
+.ft-cat-relacional { background: #5B4A8A; }
+.ft-cat-calculado { background: #B5641E; }
+.ft-cat-sistema { background: #5F5E5A; }
+
+.fieldtypes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 760px) { .fieldtypes-grid { grid-template-columns: 1fr; } }
+.ft-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--mid);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.ft-card.cat-basico { border-left-color: #2E75B6; }
+.ft-card.cat-seleccion { border-left-color: #C8923D; }
+.ft-card.cat-fecha { border-left-color: #5B8A3C; }
+.ft-card.cat-relacional { border-left-color: #5B4A8A; }
+.ft-card.cat-calculado { border-left-color: #B5641E; }
+.ft-card.cat-sistema { border-left-color: #5F5E5A; }
+.ft-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+.cat-basico .ft-icon { background: #2E75B6; }
+.cat-seleccion .ft-icon { background: #C8923D; }
+.cat-fecha .ft-icon { background: #5B8A3C; }
+.cat-relacional .ft-icon { background: #5B4A8A; }
+.cat-calculado .ft-icon { background: #B5641E; }
+.cat-sistema .ft-icon { background: #5F5E5A; }
+.ft-body { flex: 1; min-width: 0; }
+.ft-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.ft-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.ft-desc { font-size: 12px; color: var(--ink); line-height: 1.5; }
+
+/* ===== ROLES & PERMISSIONS TABLE ===== */
+.roles-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0;
+  margin: 28px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 42, 85, 0.06);
+}
+.roles-matrix { overflow-x: auto; }
+.roles-matrix table { box-shadow: none; border-radius: 0; }
+.roles-matrix thead th {
+  font-size: 12px;
+  text-align: center;
+  vertical-align: middle;
+  padding: 14px 10px;
+}
+.roles-matrix thead th:first-child { text-align: left; min-width: 180px; }
+.roles-matrix tbody td { text-align: center; font-size: 13px; padding: 11px 10px; }
+.roles-matrix tbody td:first-child { text-align: left; font-weight: 600; color: var(--azul-dk); }
+.role-yes { color: #5B8A3C; font-weight: 700; font-size: 15px; }
+.role-no { color: #C0504D; font-weight: 700; font-size: 15px; }
+.role-partial { color: var(--amber-dk); font-weight: 600; font-size: 11px; }
+.role-header-badge {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  opacity: 0.85;
+  margin-top: 3px;
+  text-transform: none;
+}
+
+/* Role cards (resumen visual de jerarquía) */
+.roles-hierarchy {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+@media (max-width: 900px) { .roles-hierarchy { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .roles-hierarchy { grid-template-columns: 1fr; } }
+.role-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--azul);
+  border-radius: 8px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.role-card.r-admin { border-top-color: #9C2B22; }
+.role-card.r-builder { border-top-color: #C8923D; }
+.role-card.r-editor { border-top-color: #2E75B6; }
+.role-card.r-commenter { border-top-color: #5B8A3C; }
+.role-card.r-viewer { border-top-color: #5F5E5A; }
+.role-card-level {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.role-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.role-card-desc { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* Tabs para el bloque de fórmulas/calculadoras */
+.calc-tabs { display: flex; gap: 6px; margin-bottom: 0; flex-wrap: wrap; }
+.calc-tab {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.calc-tab:hover { background: var(--paper-warm); color: var(--azul-dk); }
+.calc-tab.active { background: var(--accent); color: var(--azul-dk); border-color: var(--accent); }
+.calc-panel { display: none; }
+.calc-panel.active { display: block; }
+
+/* ===== EJERCICIO: CLASIFICADOR DE NIVELES DE MEDICIÓN ===== */
+.clasificador {
+  background: var(--paper-warm);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+.clasif-variable {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 4px;
+}
+.clasif-context { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.5; }
+.clasif-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.clasif-btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.clasif-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--paper); }
+.clasif-btn:disabled { cursor: default; }
+.clasif-btn.right { background: var(--green); border-color: var(--green-dk); color: var(--green-deep); font-weight: 700; }
+.clasif-btn.wrong { background: var(--red-bg); border-color: var(--red-dk); color: var(--red-dk); }
+.clasif-fb {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: none;
+}
+.clasif-fb.show { display: block; }
+.clasif-fb.right { background: var(--green); color: var(--green-deep); border-left: 3px solid var(--green-dk); }
+.clasif-fb.wrong { background: var(--red-bg); color: var(--red-dk); border-left: 3px solid var(--red-dk); }
+
+/* ===== PIRÁMIDE DE NIVELES DE MEDICIÓN ===== */
+.escala-stack { display: flex; flex-direction: column; gap: 6px; margin: 24px 0; }
+.escala-nivel {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--azul);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+.escala-nivel.n1 { border-left-color: #5F5E5A; margin-left: 0; }
+.escala-nivel.n2 { border-left-color: #2E75B6; margin-left: 24px; }
+.escala-nivel.n3 { border-left-color: #C8923D; margin-left: 48px; }
+.escala-nivel.n4 { border-left-color: #5B8A3C; margin-left: 72px; }
+@media (max-width: 700px) {
+  .escala-nivel { grid-template-columns: 1fr; gap: 6px; }
+  .escala-nivel.n2, .escala-nivel.n3, .escala-nivel.n4 { margin-left: 0; }
+}
+.escala-head { display: flex; flex-direction: column; }
+.escala-nombre {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.01em;
+}
+.escala-op {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-top: 2px;
+}
+.escala-body { font-size: 13px; color: var(--ink); line-height: 1.5; }
+.escala-body strong { color: var(--azul-dk); }
+.escala-tc {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  background: var(--cream);
+  color: var(--azul-deep);
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* ===== TRIPLE CLASIFICACIÓN (3 criterios) ===== */
+.triple-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+@media (max-width: 760px) { .triple-grid { grid-template-columns: 1fr; } }
+.triple-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--azul);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.triple-card.c2 { border-top-color: var(--accent); }
+.triple-card.c3 { border-top-color: var(--green-dk); }
+.triple-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dk);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.triple-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.triple-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+.triple-desc strong { color: var(--azul-dk); }
+
+/* ===== CODEBOOK ROW BUILDER (ejercicio libro de variables) ===== */
+.codebook-demo { overflow-x: auto; margin: 20px 0; }
+.codebook-demo table { font-size: 12.5px; min-width: 640px; }
+.codebook-demo td code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  background: var(--cream);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--azul-deep);
+}
+
+/* ===== VISTAS BASEROW CARDS ===== */
+.vistas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+@media (max-width: 700px) { .vistas-grid { grid-template-columns: 1fr; } }
+.vista-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--mid);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.vista-card.v-cal { border-left-color: #2E75B6; }
+.vista-card.v-gal { border-left-color: #C8923D; }
+.vista-card.v-kan { border-left-color: #5B8A3C; }
+.vista-card.v-tim { border-left-color: #5B4A8A; }
+.vista-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  color: var(--white);
+}
+.v-cal .vista-icon { background: #2E75B6; }
+.v-gal .vista-icon { background: #C8923D; }
+.v-kan .vista-icon { background: #5B8A3C; }
+.v-tim .vista-icon { background: #5B4A8A; }
+.vista-body { flex: 1; }
+.vista-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 2px;
+}
+.vista-q {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--accent-dk);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.vista-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ===== PROMPT BLOCK (anatomía de prompts) ===== */
+.prompt-block {
+  background: #0F2A55;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 22px 0;
+  border-left: 5px solid var(--accent);
+}
+.prompt-block-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.prompt-row { margin-bottom: 10px; }
+.prompt-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8FB4DD;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+.prompt-text {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  color: #E8EFF7;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ===== BOXPLOT INTERACTIVO / DETECTOR DE ATÍPICOS ===== */
+.boxplot-lab {
+  background: var(--white);
+  border: 2px solid var(--azul-dk);
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin: 28px 0;
+  position: relative;
+  box-shadow: 0 6px 28px rgba(15, 42, 85, 0.10);
+}
+.boxplot-lab::before {
+  content: "LABORATORIO INTERACTIVO";
+  position: absolute; top: -12px; left: 24px;
+  background: var(--azul-dk); color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+  padding: 4px 14px; border-radius: 3px;
+}
+.boxplot-title {
+  font-family: 'Fraunces', serif; font-size: 23px; font-weight: 600;
+  color: var(--azul-dk); margin: 8px 0 6px; letter-spacing: -0.015em;
+}
+.boxplot-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.55; }
+.boxplot-controls {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+  background: var(--paper-warm); border-radius: 8px; padding: 16px 18px; margin-bottom: 18px;
+}
+@media (max-width: 700px) { .boxplot-controls { grid-template-columns: 1fr; } }
+.bp-control { display: flex; flex-direction: column; gap: 6px; }
+.bp-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--azul-dk); font-weight: 700;
+  display: flex; justify-content: space-between;
+}
+.bp-val { font-family: 'Fraunces', serif; font-size: 20px; color: var(--accent-dk); font-weight: 600; font-style: italic; }
+.bp-control input[type=range] { width: 100%; accent-color: var(--azul-dk); cursor: pointer; }
+.boxplot-viz { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.boxplot-svg { width: 100%; height: auto; display: block; }
+.bp-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 700px) { .bp-results { grid-template-columns: 1fr 1fr; } }
+.bp-res-card {
+  background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--azul);
+  border-radius: 6px; padding: 12px; text-align: center;
+}
+.bp-res-card.accent { border-top-color: var(--accent); }
+.bp-res-card.red-r { border-top-color: var(--red-dk); }
+.bp-res-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent-dk); margin-bottom: 6px; font-weight: 700;
+}
+.bp-res-value { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; color: var(--azul-dk); line-height: 1; }
+.bp-res-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-soft); margin-top: 4px; }
+.bp-explain {
+  background: var(--ltblue); border-left: 3px solid var(--azul); padding: 13px 16px;
+  border-radius: 0 4px 4px 0; font-size: 13.5px; color: var(--azul-deep); line-height: 1.6;
+}
+.bp-explain strong { color: var(--azul-dk); }
+
+/* ===== Z-SCORE MINI CALC ===== */
+.zcalc {
+  background: var(--paper-warm); border: 2px solid var(--accent); border-radius: 10px;
+  padding: 22px 26px; margin: 24px 0; position: relative;
+}
+.zcalc::before {
+  content: "CALCULADORA"; position: absolute; top: -12px; left: 22px;
+  background: var(--accent); color: var(--azul-dk); font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em; padding: 4px 14px; border-radius: 3px;
+}
+.zcalc-title { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; color: var(--azul-dk); margin: 6px 0 14px; }
+.zcalc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+@media (max-width: 640px) { .zcalc-grid { grid-template-columns: 1fr; } }
+.zcalc-field { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.zcalc-field label {
+  display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--azul-dk); font-weight: 700; margin-bottom: 6px;
+}
+.zcalc-field input {
+  width: 100%; font-family: 'Inter Tight', sans-serif; font-size: 15px; padding: 8px 10px;
+  border: 1.5px solid var(--border); border-radius: 4px; background: var(--paper-warm); color: var(--ink);
+}
+.zcalc-field input:focus { outline: none; border-color: var(--accent); background: var(--white); }
+.zcalc-out {
+  background: var(--azul-dk); color: var(--white); border-radius: 8px; padding: 18px 22px;
+  text-align: center; border-left: 5px solid var(--accent);
+}
+.zcalc-out-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 600;
+}
+.zcalc-out-value { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+.zcalc-verdict { font-size: 14px; font-style: italic; }
+.zcalc-verdict.atipico { color: #FFB4A8; }
+.zcalc-verdict.normal { color: #B8E0C8; }
+
+/* ===== MECANISMOS DE PÉRDIDA (MCAR/MAR/MNAR) ===== */
+.miss-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+@media (max-width: 760px) { .miss-grid { grid-template-columns: 1fr; } }
+.miss-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; border-top: 4px solid var(--green-dk); }
+.miss-card.mar { border-top-color: var(--amber-dk); }
+.miss-card.mnar { border-top-color: var(--red-dk); }
+.miss-code {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--green-dk); margin-bottom: 4px;
+}
+.miss-card.mar .miss-code { color: var(--amber-dk); }
+.miss-card.mnar .miss-code { color: var(--red-dk); }
+.miss-name { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; color: var(--azul-dk); margin-bottom: 8px; }
+.miss-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 8px; }
+.miss-risk {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 0.04em; padding: 3px 9px; border-radius: 3px; font-weight: 700;
+}
+.miss-card .miss-risk { background: var(--green); color: var(--green-deep); }
+.miss-card.mar .miss-risk { background: var(--amber); color: var(--amber-deep); }
+.miss-card.mnar .miss-risk { background: var(--red-bg); color: var(--red-dk); }
+
+
+/* ===== EXTRA · Guía U5 ===== */
+.hero::before { content: "5" !important; }
+.formula-box {
+  background: var(--paper-warm); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0; padding: 14px 20px; margin: 16px 0;
+  font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--azul-dk); overflow-x: auto;
+}
+.formula-box .fx-label { display:block; font-family:'Inter Tight',sans-serif; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-dk); font-weight:700; margin-bottom:6px; }
+.mono { font-family:'JetBrains Mono', monospace; }
+.mini-tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:2px 8px; border-radius:3px; font-weight:700; }
+.tag-p1 { background:#FCE4DC; color:var(--red-dk); }
+.tag-p2 { background:var(--amber); color:var(--amber-deep); }
+.tag-p3 { background:var(--green); color:var(--green-deep); }
+.perfil-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:18px 20px; }
+.perfil-card h5 { font-family:'Inter Tight',sans-serif; font-size:14px; font-weight:700; color:var(--azul-dk); margin:8px 0 6px; }
+.perfil-card p { font-size:13.5px; color:var(--ink-soft); margin:0; text-align:left; }
+.dcalc { background:var(--paper-warm); border:2px solid var(--accent); border-radius:10px; padding:26px 30px; margin:28px 0; position:relative; }
+.dcalc::before { content:"CALCULADORA"; position:absolute; top:-12px; left:24px; background:var(--accent); color:var(--azul-dk); font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.22em; padding:4px 14px; border-radius:3px; }
+.dcalc.simu::before { content:"SIMULADOR"; }
+.dcalc-title { font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--azul-dk); margin:8px 0 6px; letter-spacing:-0.015em; }
+.dcalc-sub { font-size:13.5px; color:var(--ink-soft); margin-bottom:18px; }
+.dcalc textarea, .dcalc input[type=text], .dcalc input[type=number] {
+  width:100%; font-family:'JetBrains Mono',monospace; font-size:14px; padding:10px 12px;
+  border:1.5px solid var(--border); border-radius:6px; background:var(--white); color:var(--ink); resize:vertical;
+}
+.dcalc select { width:100%; font-family:'Inter Tight',sans-serif; font-size:14px; padding:10px 12px; border:1.5px solid var(--border); border-radius:6px; background:var(--white); color:var(--ink); }
+.dcalc label { display:block; font-family:'Inter Tight',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.04em; color:var(--azul-dk); margin-bottom:6px; text-transform:uppercase; }
+.dcalc-field { margin-bottom:14px; }
+.dcalc-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:18px; }
+.dres { background:var(--white); border:1px solid var(--border); border-top:3px solid var(--azul); border-radius:6px; padding:12px 14px; text-align:center; }
+.dres .lbl { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; }
+.dres .val { font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--azul-dk); }
+.dres.acc { border-top-color:var(--accent); }
+.dres.grn { border-top-color:var(--green-dk); }
+.dres.amb { border-top-color:var(--amber-dk); }
+.dres.red { border-top-color:var(--red-dk); }
+.dcalc-read { margin-top:16px; background:var(--cream); border-left:4px solid var(--azul); border-radius:0 6px 6px 0; padding:14px 18px; font-size:14px; color:var(--ink); line-height:1.55; }
+.dcalc-read strong { color:var(--azul-dk); }
+.range-row { margin:10px 0; }
+.range-row .rr-head { display:flex; justify-content:space-between; margin-bottom:6px; }
+.range-row .rr-label { font-size:12px; font-weight:600; color:var(--azul-dk); text-transform:uppercase; letter-spacing:0.04em; }
+.range-row .rr-val { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-dk); font-weight:700; }
+.range-row input[type=range] { width:100%; }
+.sim-btns { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.sim-btns button { font-family:'Inter Tight',sans-serif; font-size:12.5px; font-weight:600; padding:8px 14px; border:1.5px solid var(--border); background:var(--white); border-radius:5px; cursor:pointer; color:var(--azul-dk); transition:all .15s; }
+.sim-btns button:hover { border-color:var(--accent); background:var(--paper); }
+.sim-btns button.primary { background:var(--azul-dk); color:#fff; border-color:var(--azul-dk); }
+.sim-btns button.primary:hover { background:var(--azul-deep); }
+.viz-frame { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px; }
+.decision-flow { display:flex; flex-direction:column; gap:0; margin:24px 0; }
+.dflow-step { display:flex; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px dashed var(--border); }
+.dflow-step:last-child { border-bottom:none; }
+.dflow-num { flex:0 0 40px; height:40px; width:40px; border-radius:50%; background:var(--azul-dk); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:18px; }
+.dflow-body h5 { font-family:'Inter Tight',sans-serif; font-size:15px; font-weight:700; color:var(--azul-dk); margin-bottom:4px; }
+.dflow-body p { margin:0; font-size:14px; color:var(--ink-soft); text-align:left; }
+/* juicio 2x2 */
+.jt { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
+.jt th, .jt td { border:1px solid var(--border); padding:14px 16px; text-align:center; vertical-align:middle; }
+.jt th { background:var(--azul-dk); color:#fff; font-family:'Inter Tight',sans-serif; font-weight:600; }
+.jt .side { background:var(--cream); font-weight:700; color:var(--azul-dk); }
+.jt .ok { background:var(--green); color:var(--green-deep); font-weight:600; }
+.jt .err1 { background:var(--red-bg); color:var(--red-dk); font-weight:600; }
+.jt .err2 { background:var(--amber); color:var(--amber-deep); font-weight:600; }
+/* Momentos del taller */
+.momento { background:var(--white); border:1px solid var(--border); border-left:6px solid var(--azul); border-radius:8px; padding:24px 28px; margin:22px 0; }
+.momento .m-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.momento .m-title { font-family:'Fraunces',serif; font-size:21px; font-weight:600; color:var(--azul-dk); }
+.momento .m-time { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-dk); font-weight:700; letter-spacing:0.08em; }
+.momento ul { margin:10px 0 0 20px; }
+.momento li { font-size:14px; margin-bottom:8px; color:var(--ink); }
+.worksheet { background:var(--paper-warm); border:1.5px dashed var(--accent); border-radius:8px; padding:16px 20px; margin-top:14px; }
+.worksheet h6 { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-dk); font-weight:700; margin-bottom:10px; }
+.worksheet textarea { width:100%; font-family:'JetBrains Mono',monospace; font-size:13px; padding:8px 10px; border:1px solid var(--border); border-radius:5px; background:var(--white); resize:vertical; margin-bottom:8px; }
+.footer-section ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-section ul li a { color:var(--ltblue); text-decoration:none; font-size:13.5px; opacity:0.9; }
+.footer-section ul li a:hover { color:#fff; opacity:1; }
+.footer-section ul li { font-size:13.5px; opacity:0.85; }
+.footer-bottom a { color:var(--accent); text-decoration:none; }
+@media (max-width:900px){ .footer-grid{grid-template-columns:1fr;} .triple-grid,.three{grid-template-columns:1fr;} .dual-grid,.two{grid-template-columns:1fr;} .quad-grid{grid-template-columns:1fr 1fr;} }
+
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img class="topbar-logo" id="topbar-logo" alt="IEFPI" />
+      <div class="topbar-text">
+        <span class="topbar-eyebrow">Diplomado 021-26 · M3 · U5 · Semana 8</span>
+        <span class="topbar-title">Guía Interactiva · Introducción a la estadística inferencial</span>
+      </div>
+    </div>
+    <div class="topbar-cta">
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="primary">Inscríbete</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Módulo III · Unidad 5 · Semana 8</div>
+  <h1 class="hero-title">¿Qué puedo afirmar, <em>más allá de estos datos</em>, sobre la población de la que provienen?</h1>
+  <p class="hero-lead">
+    Hasta aquí usted recolectó, limpió, exploró y describió. El Módulo III da el salto más ambicioso y delicado de todo el diplomado: de la muestra que observo a la población que no observo. La inferencia es la disciplina que permite hacerlo con reglas explícitas y con una medida honesta de la incertidumbre que acompaña a toda afirmación.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Docente titular</span>
+      <span class="hero-meta-value">Mtro. José Luis Flores Compadre</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Generación</span>
+      <span class="hero-meta-value">2026-1</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Copilotos de ejecución</span>
+      <span class="hero-meta-value">Claude AI · Julius AI</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Modalidad</span>
+      <span class="hero-meta-value">Recurso de clase síncrona</span>
+    </div>
+  </div>
+</section>
+
+<!-- LAYOUT -->
+<div class="main">
+  <nav class="sidenav">
+    <div class="sidenav-title">En esta guía</div>
+    <ul class="sidenav-list">
+      <li><a href="#intro">Panorama</a></li>
+      <li><a href="#muestreo">Distribución muestral</a></li>
+      <li><a href="#estimacion">1.1 Estimación</a></li>
+      <li><a href="#intervalos">1.1.2 IC con IA</a></li>
+      <li><a href="#hipotesis">1.2 Prueba de hipótesis</a></li>
+      <li><a href="#errores">1.2.4 Errores y potencia</a></li>
+      <li><a href="#taller">Taller · NexoRetail</a></li>
+      <li><a href="#etica">Ética estadística</a></li>
+      <li><a href="#cierre">Síntesis</a></li>
+    </ul>
+  </nav>
+  <div class="content">
+
+<!-- ============ INTRO ============ -->
+<section class="section" id="intro">
+  <div class="section-eyebrow">Panorama de la unidad</div>
+  <h2 class="section-title">De la muestra que observo a la <em>población que no observo</em></h2>
+  <p class="section-lead">
+    Un investigador clínico no mide a todos los pacientes hipertensos del país, sino a doscientos; un analista no encuesta a todos los clientes, sino a una muestra; un pedagogo no evalúa a todos los estudiantes del sistema, sino a los de unos grupos. Y sin embargo, todos quieren afirmar algo sobre el conjunto.
+  </p>
+
+  <p>Esta unidad es la puerta de entrada conceptual del Módulo III. No calcularemos todavía pruebas específicas —eso vendrá en las unidades siguientes—, sino que estableceremos el <strong>andamiaje lógico</strong> que las sostiene. Dos términos estructuran todo el módulo:</p>
+
+  <div class="dual-grid">
+    <div class="perfil-card" style="border-top:3px solid var(--azul);">
+      <h5>Parámetro (μ, π, σ)</h5>
+      <p>Característica numérica de la <strong>población</strong>: la media real de todos los pacientes, la proporción real de clientes satisfechos. Casi siempre es <strong>desconocido e inaccesible</strong>: si pudiéramos medirlo, no necesitaríamos inferencia.</p>
+    </div>
+    <div class="perfil-card" style="border-top:3px solid var(--accent);">
+      <h5>Estadístico / estimador (x̄, p̂, s)</h5>
+      <p>La característica correspondiente calculada sobre la <strong>muestra</strong>: la media de nuestros 200 pacientes, la proporción de nuestros 300 encuestados. <strong>El estadístico lo conocemos; el parámetro es lo que queremos conocer.</strong></p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Los dos propósitos de la inferencia (y de esta unidad)</div>
+    <p><strong>1 · Estimar:</strong> asignar un valor plausible a un parámetro desconocido —puntualmente o mediante un intervalo con su nivel de confianza—. <strong>2 · Decidir:</strong> someter a prueba una afirmación sobre el parámetro (la prueba de hipótesis), con un riesgo de error conocido y controlado. Intervalos y contrastes son, como veremos, dos caras de la misma moneda.</p>
+  </div>
+
+  <div class="warn">
+    <div class="callout-title">El terreno donde más abundan los malentendidos</div>
+    <p>Frases como <em>"el resultado fue significativo"</em> o <em>"con un 95 % de confianza"</em> se repiten a diario, con frecuencia sin que quien las pronuncia sepa exactamente qué afirman —y qué no—. Claude AI y Julius AI calcularán intervalos y valores p en segundos; <strong>precisamente por eso, el criterio para interpretarlos con precisión y honestidad se vuelve la competencia crítica de este módulo.</strong></p>
+  </div>
+
+  <!-- EJERCICIO 1 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 1 · en clase</div>
+    <div class="exercise-title">Parámetro o estadístico</div>
+    <p class="exercise-instructions">Clasifique cada cantidad. La distinción parece elemental y es la que evita la mayoría de los errores del módulo.</p>
+    <div id="quiz-parametro"></div>
+  </div>
+</section>
+
+<!-- ============ DISTRIBUCIÓN MUESTRAL ============ -->
+<section class="section" id="muestreo">
+  <div class="section-eyebrow">La idea que hace posible la inferencia</div>
+  <h2 class="section-title">La lógica del <em>muestreo repetido</em></h2>
+  <p class="section-lead">
+    Aunque el parámetro poblacional sea desconocido y fijo, el estadístico muestral varía de una muestra a otra de manera predecible. Si tomáramos muchas muestras y calculáramos la media de cada una, esas medias se distribuirían alrededor del parámetro real formando una <strong>distribución muestral</strong>.
+  </p>
+
+  <p>Esa distribución tiene propiedades conocidas —se centra en el parámetro y su dispersión es el <strong>error estándar</strong>—, lo que permite razonar hacia atrás: desde el único estadístico que observamos, hacia el parámetro que no vemos. El error estándar, que conocimos en la Unidad 4, adquiere aquí su verdadero sentido: mide cuánto varían los estadísticos de muestra a muestra. Cuanto mayor la muestra, menor el EE, más estrecha la distribución muestral y más confiable la inferencia.</p>
+
+  <!-- SIMULADOR 1: DISTRIBUCIÓN MUESTRAL -->
+  <div class="dcalc simu">
+    <div class="dcalc-title">Simulador · La distribución muestral en acción</div>
+    <div class="dcalc-sub">La población de tiempos de entrega tiene μ = 48 hrs y σ = 14 hrs (valores que en la práctica jamás conoceríamos). Tome muestras de tamaño n, calcule su media y observe cómo las medias se acumulan alrededor de μ formando una campana cada vez más definida.</div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Tamaño de cada muestra (n)</span><span class="rr-val" id="dm-n-val">30</span></div>
+      <input type="range" id="dm-n" min="5" max="200" step="5" value="30" oninput="dmReset(true)">
+    </div>
+    <div class="sim-btns">
+      <button class="primary" onclick="dmSample(1)">Tomar 1 muestra</button>
+      <button onclick="dmSample(50)">Tomar 50</button>
+      <button onclick="dmSample(500)">Tomar 500</button>
+      <button onclick="dmReset()">Reiniciar</button>
+    </div>
+    <div class="viz-frame"><svg id="dm-svg" viewBox="0 0 640 260" style="width:100%;height:auto;"></svg></div>
+    <div class="dcalc-results">
+      <div class="dres"><div class="lbl">Muestras tomadas</div><div class="val" id="dm-count">0</div></div>
+      <div class="dres acc"><div class="lbl">Media de las medias</div><div class="val" id="dm-mm">—</div></div>
+      <div class="dres grn"><div class="lbl">EE observado</div><div class="val" id="dm-ee-obs">—</div></div>
+      <div class="dres amb"><div class="lbl">EE teórico (σ/√n)</div><div class="val" id="dm-ee-teo">—</div></div>
+    </div>
+    <div class="dcalc-read"><strong>Qué observar:</strong> la media de las medias se acerca a μ = 48 (insesgadez); la dispersión de las medias coincide con σ/√n (el error estándar); y al aumentar n, la campana se estrecha (consistencia). Las tres propiedades del buen estimador, vistas en vivo.</div>
+  </div>
+</section>
+
+<!-- ============ 1.1 ESTIMACIÓN ============ -->
+<section class="section" id="estimacion">
+  <div class="section-eyebrow">Apartado 1.1</div>
+  <h2 class="section-title">Estimación de <em>parámetros</em></h2>
+  <p class="section-lead">
+    El primer propósito de la inferencia es estimar: asignar un valor plausible a un parámetro desconocido. Existen dos maneras de hacerlo, y la diferencia entre ambas es una de las lecciones más importantes de todo el módulo.
+  </p>
+
+  <div class="dual-grid">
+    <div class="perfil-card">
+      <h5>Estimación puntual</h5>
+      <p>Un solo número como mejor conjetura: x̄ = 8.8 ton/ha estima μ; p̂ = 0.35 estima π. Directa e intuitiva, pero con un defecto grave: <strong>no dice nada sobre su propia precisión</strong>. Otra muestra habría dado 8.6 o 9.1.</p>
+    </div>
+    <div class="perfil-card">
+      <h5>Estimación por intervalos</h5>
+      <p>Un rango de valores plausibles con un nivel de confianza: <em>"μ está entre 8.5 y 9.1 ton/ha, con 95 % de confianza"</em>. Comunica simultáneamente <strong>la estimación y su incertidumbre</strong>. Intervalo estrecho = precisión; intervalo amplio = advertencia.</p>
+    </div>
+  </div>
+
+  <h3 class="subsection">1.1.1 · Propiedades de un buen estimador</h3>
+  <p>¿Por qué usamos la media muestral para estimar μ, y no, digamos, el primer valor observado? Porque posee tres propiedades que la teoría formaliza:</p>
+
+  <div class="triple-grid">
+    <div class="triple-card">
+      <div class="triple-num">1</div>
+      <div class="triple-title">Insesgadez</div>
+      <div class="triple-desc">En promedio a lo largo de todas las muestras posibles, acierta el parámetro: no tiende a sobre ni subestimarlo. Es la razón por la que la varianza muestral divide entre n − 1 y no entre n.</div>
+    </div>
+    <div class="triple-card">
+      <div class="triple-num">2</div>
+      <div class="triple-title">Eficiencia</div>
+      <div class="triple-desc">Entre dos estimadores insesgados, es más eficiente el de menor varianza: el que fluctúa menos de muestra a muestra. La media es más eficiente que la mediana en distribuciones simétricas.</div>
+    </div>
+    <div class="triple-card">
+      <div class="triple-num">3</div>
+      <div class="triple-title">Consistencia</div>
+      <div class="triple-desc">Converge al parámetro conforme la muestra crece: al aumentar n, la estimación se acerca al valor verdadero. Es la garantía de que invertir en muestras grandes mejora la estimación.</div>
+    </div>
+  </div>
+
+  <!-- EJERCICIO 2 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 2 · en clase</div>
+    <div class="exercise-title">Propiedades del estimador</div>
+    <p class="exercise-instructions">Identifique qué propiedad describe cada situación.</p>
+    <div id="quiz-propiedades"></div>
+  </div>
+</section>
+
+<!-- ============ 1.1.2 INTERVALOS ============ -->
+<section class="section" id="intervalos">
+  <div class="section-eyebrow">Apartado 1.1.2</div>
+  <h2 class="section-title">Estimadores por intervalo <em>con IA</em></h2>
+  <p class="section-lead">
+    El intervalo de confianza materializa la estimación por intervalos. Su estructura general es siempre la misma, y conviene memorizarla porque reaparecerá en todo el Módulo III.
+  </p>
+
+  <div class="formula-box">
+    <span class="fx-label">Estructura universal del intervalo de confianza</span>
+    Estimación puntual  ±  ( valor crítico × error estándar )
+  </div>
+
+  <h3 class="subsection">1.1.2.1 · Intervalo de confianza para la media</h3>
+  <p>Cuando el parámetro es μ, el intervalo se centra en x̄ y su semiamplitud —el <strong>margen de error</strong>— combina el error estándar (s/√n) con el valor crítico de la <strong>distribución t de Student</strong> con n − 1 grados de libertad. Se usa la t, y no la normal, porque la desviación estándar poblacional es desconocida y se estima con la muestral, incertidumbre adicional que la t contempla. Con muestras grandes, ambas prácticamente coinciden.</p>
+
+  <div class="concept">
+    <div class="callout-title">Las tres palancas de la amplitud del intervalo</div>
+    <p><strong>Variabilidad</strong> (a mayor s, más ancho) · <strong>Tamaño de muestra</strong> (a mayor n, más estrecho, por la √n del denominador) · <strong>Nivel de confianza</strong> (a mayor confianza exigida, más ancho: la certeza se paga con precisión). Son las palancas del diseño de un estudio.</p>
+  </div>
+
+  <!-- CALCULADORA IC MEDIA -->
+  <div class="dcalc">
+    <div class="dcalc-title">Calculadora · IC para la media (t de Student)</div>
+    <div class="dcalc-sub">Los valores por defecto son los de la muestra NexoRetail (n = 200 pedidos). Mueva las palancas y observe el margen de error.</div>
+    <div class="quad-grid" style="gap:14px;">
+      <div class="dcalc-field"><label for="icm-xbar">Media muestral x̄</label><input type="number" id="icm-xbar" value="46.67" step="0.01"></div>
+      <div class="dcalc-field"><label for="icm-s">Desv. estándar s</label><input type="number" id="icm-s" value="14.39" step="0.01"></div>
+      <div class="dcalc-field"><label for="icm-n">Tamaño n</label><input type="number" id="icm-n" value="200" min="2" step="1"></div>
+      <div class="dcalc-field"><label for="icm-conf">Confianza</label>
+        <select id="icm-conf"><option value="0.90">90 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcICM()">Construir intervalo</button>
+    <div class="dcalc-results" id="icm-out"></div>
+    <div class="dcalc-read" id="icm-read" style="display:none;"></div>
+  </div>
+
+  <h3 class="subsection">1.1.2.2 · Intervalo de confianza para la proporción</h3>
+  <p>Cuando el parámetro es π —el porcentaje de pacientes controlados, la tasa de devolución, la proporción de aprobados—, el intervalo se centra en p̂ y su error estándar es <span class="mono">√[p̂(1 − p̂)/n]</span>. El valor crítico procede de la normal, siempre que la muestra sea grande y la proporción no esté demasiado cerca de 0 o 1.</p>
+
+  <div class="note">
+    <div class="callout-title">Una consecuencia práctica interesante</div>
+    <p>El error estándar de una proporción es <strong>máximo cuando p̂ = 0.5</strong> y disminuye hacia los extremos. Estimar una proporción cercana al 50 % exige muestras mayores que estimar una del 5 % o del 95 % con la misma precisión —lo que conecta con el cálculo de tamaño de muestra de la Unidad 3.</p>
+  </div>
+
+  <!-- CALCULADORA IC PROPORCIÓN -->
+  <div class="dcalc">
+    <div class="dcalc-title">Calculadora · IC para la proporción</div>
+    <div class="dcalc-sub">Por defecto: 121 de 200 pedidos de NexoRetail llegaron dentro del SLA (p̂ = 0.605). El margen de error se expresa en puntos porcentuales, como en las encuestas.</div>
+    <div class="triple-grid" style="gap:14px;">
+      <div class="dcalc-field"><label for="icp-x">Casos con el atributo (x)</label><input type="number" id="icp-x" value="121" min="0" step="1"></div>
+      <div class="dcalc-field"><label for="icp-n">Tamaño n</label><input type="number" id="icp-n" value="200" min="2" step="1"></div>
+      <div class="dcalc-field"><label for="icp-conf">Confianza</label>
+        <select id="icp-conf"><option value="0.90">90 %</option><option value="0.95" selected>95 %</option><option value="0.99">99 %</option></select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcICP()">Construir intervalo</button>
+    <div class="dcalc-results" id="icp-out"></div>
+    <div class="dcalc-read" id="icp-read" style="display:none;"></div>
+  </div>
+
+  <!-- SIMULADOR LLUVIA DE INTERVALOS -->
+  <div class="dcalc simu">
+    <div class="dcalc-title">Simulador · La lluvia de intervalos: qué significa "95 % de confianza"</div>
+    <div class="dcalc-sub">Se toman 60 muestras distintas de la misma población (μ = 48, línea dorada) y se construye el IC de cada una. Los intervalos que NO capturan a μ se pintan en rojo. La confianza describe al <strong>procedimiento repetido</strong>, no a un intervalo particular.</div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Nivel de confianza</span><span class="rr-val" id="ll-conf-val">95 %</span></div>
+      <input type="range" id="ll-conf" min="80" max="99" step="1" value="95" oninput="document.getElementById('ll-conf-val').textContent=this.value+' %'">
+    </div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Tamaño de cada muestra (n)</span><span class="rr-val" id="ll-n-val">50</span></div>
+      <input type="range" id="ll-n" min="10" max="200" step="10" value="50" oninput="document.getElementById('ll-n-val').textContent=this.value">
+    </div>
+    <div class="sim-btns"><button class="primary" onclick="lluvia()">Generar 60 intervalos</button></div>
+    <div class="viz-frame"><svg id="ll-svg" viewBox="0 0 640 300" style="width:100%;height:auto;"></svg></div>
+    <div class="dcalc-results">
+      <div class="dres grn"><div class="lbl">Capturaron μ</div><div class="val" id="ll-hit">—</div></div>
+      <div class="dres red"><div class="lbl">Fallaron</div><div class="val" id="ll-miss">—</div></div>
+      <div class="dres acc"><div class="lbl">% de captura</div><div class="val" id="ll-pct">—</div></div>
+    </div>
+    <div class="dcalc-read"><strong>Interpretación correcta:</strong> "Si repitiéramos el muestreo, alrededor del 95 % de los intervalos así construidos contendrían el parámetro real." <strong>Formulación errónea (evítela):</strong> "hay un 95 % de probabilidad de que μ esté dentro de mi intervalo" — μ es fijo; el que varía es el intervalo.</div>
+  </div>
+
+  <!-- EJERCICIO 3 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 3 · en clase</div>
+    <div class="exercise-title">Interpretar el intervalo sin traicionarlo</div>
+    <p class="exercise-instructions">Elija la lectura correcta en cada caso. Aquí se concentran los malentendidos más costosos de toda la inferencia.</p>
+    <div id="quiz-ic"></div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-block-title">Prompt sugerido · Claude AI · Intervalos de confianza</div>
+    <div class="prompt-row"><span class="prompt-text mono">"Tengo una muestra aleatoria de n = 200 con la variable <strong>[X]</strong>. Construye el IC al 95 % y al 99 % para la media poblacional usando t de Student (desconozco σ). Reporta los tres componentes de cada intervalo (estimación puntual, valor crítico, error estándar) y el margen de error, verifica los supuestos, y redacta la interpretación frecuentista correcta evitando la formulación de 'probabilidad de que el parámetro esté dentro'."</span></div>
+  </div>
+</section>
+
+<!-- ============ 1.2 PRUEBA DE HIPÓTESIS ============ -->
+<section class="section" id="hipotesis">
+  <div class="section-eyebrow">Apartado 1.2</div>
+  <h2 class="section-title">La prueba de <em>hipótesis</em></h2>
+  <p class="section-lead">
+    El segundo propósito de la inferencia no es estimar cuánto vale un parámetro, sino decidir si una afirmación sobre él es sostenible a la luz de los datos. ¿El nuevo tratamiento reduce la presión más que el habitual? ¿La proporción de satisfechos supera el 80 % comprometido? Ninguna de estas preguntas pide un número: piden un veredicto.
+  </p>
+
+  <div class="pull-quote">
+    <p>Su lógica es la de un juicio. Se parte de una presunción de inocencia —la hipótesis nula— y se examina si la evidencia es lo bastante contundente como para rechazarla. Si no lo es, la presunción se mantiene: no porque se haya demostrado cierta, sino porque no había evidencia suficiente para descartarla.</p>
+    <div class="pull-quote-attr">— La asimetría que estructura todo el razonamiento inferencial</div>
+  </div>
+
+  <h3 class="subsection">1.2.1 · Determinar el objetivo del contraste</h3>
+  <p>Antes de plantear ninguna hipótesis: <strong>¿qué clase de afirmación quiero contrastar?</strong> El objetivo determina la familia de pruebas que corresponde, y equivocarse aquí invalida todo lo demás. Las preguntas del diplomado se agrupan en seis objetivos:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Objetivo del contraste</th><th>Pregunta típica</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Contraste contra parámetro fijo</strong></td><td>¿El parámetro difiere de un valor de referencia?</td><td>¿El tiempo medio de entrega difiere de las 48 hrs prometidas?</td></tr>
+        <tr><td><strong>Bondad de ajuste</strong></td><td>¿Los datos siguen cierta distribución?</td><td>¿Las llegadas siguen una distribución normal?</td></tr>
+        <tr><td><strong>Comparación entre grupos</strong></td><td>¿Difiere el parámetro entre dos o más grupos?</td><td>¿La presión media difiere entre tratamiento y control?</td></tr>
+        <tr><td><strong>Dependencia (asociación)</strong></td><td>¿Dos variables categóricas están relacionadas?</td><td>¿El canal de compra se asocia con la devolución?</td></tr>
+        <tr><td><strong>Correlación</strong></td><td>¿Dos variables numéricas covarían?</td><td>¿A más horas de estudio, mejor calificación?</td></tr>
+        <tr><td><strong>Predicción</strong></td><td>¿Puede predecirse Y a partir de X?</td><td>¿El monto de compra predice la satisfacción?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">La brújula del Módulo III</div>
+    <p>Las unidades siguientes desarrollarán las pruebas paramétricas y no paramétricas de cada objetivo. Identificar correctamente el objetivo a partir de la pregunta de investigación es la primera y más consecuente decisión del análisis —<strong>una decisión que ninguna IA puede tomar por el analista, porque depende de qué se quiere saber, no de qué datos hay.</strong></p>
+  </div>
+
+  <!-- EJERCICIO 4 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 4 · en clase</div>
+    <div class="exercise-title">Clasificador de objetivos del contraste</div>
+    <p class="exercise-instructions">Lea cada pregunta de investigación e identifique su objetivo. Es la brújula que usará el resto del módulo.</p>
+    <div id="quiz-objetivo"></div>
+  </div>
+
+  <h3 class="subsection">1.2.2 · Plantear las hipótesis: nula y alterna</h3>
+  <p>Definido el objetivo, la pregunta se traduce en dos afirmaciones formales, mutuamente excluyentes y exhaustivas, <strong>sobre un parámetro poblacional</strong> —nunca sobre el estadístico muestral, que ya se conoce y sobre el que no cabe hipotetizar.</p>
+
+  <div class="dual-grid">
+    <div class="perfil-card" style="border-top:3px solid var(--azul);">
+      <h5>Hipótesis nula · H₀</h5>
+      <p>La afirmación de <strong>no efecto, no diferencia, no relación</strong>: el parámetro es igual al valor de referencia, las medias coinciden, las variables son independientes. Es la presunción de inocencia: se mantiene mientras la evidencia no la contradiga con contundencia. <strong>Siempre incluye la igualdad.</strong></p>
+    </div>
+    <div class="perfil-card" style="border-top:3px solid var(--accent);">
+      <h5>Hipótesis alterna · H₁</h5>
+      <p>La afirmación complementaria: recoge la existencia del efecto, la diferencia o la relación que el investigador típicamente sospecha o desea demostrar. Es la conclusión que se adopta <strong>solo si los datos permiten rechazar la nula</strong>.</p>
+    </div>
+  </div>
+
+  <h4 class="minor">1.2.2.1 · Contrastes bilaterales: la opción por defecto del diplomado</h4>
+  <p>Un contraste es <strong>bilateral</strong> (de dos colas) cuando H₁ se formula sin dirección: <span class="mono">H₁: μ ≠ μ₀</span>. Se rechaza la nula tanto si el estadístico cae muy por encima como muy por debajo, con una probabilidad de <strong>α/2 en cada cola</strong>.</p>
+
+  <div class="error" style="background:var(--red-bg); border-left:5px solid var(--red-dk);">
+    <div class="callout-title" style="color:var(--red-dk);">Práctica inaceptable</div>
+    <p>Plantear un contraste unilateral concentra todo el riesgo α en una cola y facilita la significación, pero exige justificación teórica <strong>previa a ver los datos</strong>. Decidir la direccionalidad después de observar hacia dónde apuntan los resultados infla artificialmente la tasa de falsos positivos.</p>
+  </div>
+
+  <h3 class="subsection">1.2.3 · Establecer la confiabilidad y la significación alfa</h3>
+  <p><strong>Antes de mirar los datos</strong> —el orden es esencial— se fija el nivel de significación α: la probabilidad máxima de rechazar una H₀ verdadera que se está dispuesto a asumir; el riesgo tolerado de falsa alarma. Convencionales: 0.05, 0.01, 0.10.</p>
+
+  <div class="concept">
+    <div class="callout-title">Intervalos y contrastes: dos caras de la misma moneda</div>
+    <p>El complemento de α es el nivel de confianza (1 − α). Un IC al 95 % para la media contiene <strong>exactamente aquellos valores de μ que no serían rechazados</strong> por un contraste bilateral al 5 %. Recuerde esto en el taller: el intervalo ya decide sobre el valor de referencia.</p>
+  </div>
+
+  <!-- EJERCICIO 5 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 5 · en clase</div>
+    <div class="exercise-title">Plantear H₀ y H₁ sin tropezar</div>
+    <p class="exercise-instructions">Identifique el planteamiento correcto. Atención al error clásico: hipotetizar sobre el estadístico muestral.</p>
+    <div id="quiz-hip"></div>
+  </div>
+</section>
+
+<!-- ============ 1.2.4 ERRORES ============ -->
+<section class="section" id="errores">
+  <div class="section-eyebrow">Apartado 1.2.4</div>
+  <h2 class="section-title">Tipos de <em>error</em> y potencia estadística</h2>
+  <p class="section-lead">
+    Toda decisión bajo incertidumbre puede equivocarse. Lo notable del método es que cuantifica y controla ese riesgo en lugar de ignorarlo. Como la realidad puede ser de dos maneras y la decisión también, existen cuatro escenarios: dos aciertos y dos errores con nombre propio.
+  </p>
+
+  <table class="jt">
+    <thead>
+      <tr><th></th><th>H₀ verdadera<br><span style="font-weight:400;font-size:12px;">(no hay efecto)</span></th><th>H₀ falsa<br><span style="font-weight:400;font-size:12px;">(el efecto existe)</span></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="side">Se rechaza H₀</td>
+        <td class="err1">Error tipo I · falso positivo<br><span class="mono" style="font-size:12px;">probabilidad = α</span></td>
+        <td class="ok">Decisión correcta<br><span class="mono" style="font-size:12px;">potencia = 1 − β</span></td>
+      </tr>
+      <tr>
+        <td class="side">No se rechaza H₀</td>
+        <td class="ok">Decisión correcta<br><span class="mono" style="font-size:12px;">confiabilidad = 1 − α</span></td>
+        <td class="err2">Error tipo II · falso negativo<br><span class="mono" style="font-size:12px;">probabilidad = β</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="dual-grid">
+    <div class="perfil-card" style="border-top:3px solid var(--red-dk);">
+      <h5>Error tipo I · condenar a un inocente</h5>
+      <p>Rechazar una H₀ verdadera: declarar un efecto donde no lo hay. Su probabilidad es exactamente el α fijado. Elegir α = 0.05 acepta que, si H₀ fuera cierta y repitiéramos el estudio, en ~5 % de las ocasiones la rechazaríamos por azar. Es el precio inevitable de decidir con muestras.</p>
+    </div>
+    <div class="perfil-card" style="border-top:3px solid var(--amber-dk);">
+      <h5>Error tipo II · absolver a un culpable</h5>
+      <p>No rechazar una H₀ falsa: no detectar un efecto que sí existe. Su probabilidad es β; su complemento, <strong>1 − β, es la potencia</strong>: la capacidad de detectar un efecto real. Un estudio con potencia insuficiente concluye "no hay diferencias" simplemente porque la muestra era demasiado pequeña.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="callout-title">Los cuatro factores que determinan la potencia</div>
+    <p><strong>Tamaño de la muestra</strong> (a mayor n, mayor potencia) · <strong>Tamaño del efecto real</strong> (los grandes se detectan más fácil) · <strong>Variabilidad de los datos</strong> (a menor dispersión, mayor potencia) · <strong>Nivel α elegido</strong>.</p>
+  </div>
+
+  <!-- SIMULADOR ALFA/BETA -->
+  <div class="dcalc simu">
+    <div class="dcalc-title">Simulador · El tira y afloja entre α y β</div>
+    <div class="dcalc-sub">Curva azul: distribución del estadístico si H₀ es verdadera. Curva dorada: si el efecto real existe. La línea vertical es el umbral de decisión que fija α (bilateral: se muestra la cola derecha). Mueva las palancas y observe cómo cambian α, β y la potencia.</div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Nivel de significación α</span><span class="rr-val" id="ab-a-val">0.05</span></div>
+      <input type="range" id="ab-a" min="0.01" max="0.20" step="0.01" value="0.05" oninput="drawAB()">
+    </div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Tamaño del efecto real</span><span class="rr-val" id="ab-d-val">1.5 EE</span></div>
+      <input type="range" id="ab-d" min="0" max="5" step="0.1" value="1.5" oninput="drawAB()">
+    </div>
+    <div class="range-row">
+      <div class="rr-head"><span class="rr-label">Tamaño de muestra (n)</span><span class="rr-val" id="ab-n-val">50</span></div>
+      <input type="range" id="ab-n" min="10" max="400" step="10" value="50" oninput="drawAB()">
+    </div>
+    <div class="viz-frame"><svg id="ab-svg" viewBox="0 0 640 260" style="width:100%;height:auto;"></svg></div>
+    <div class="dcalc-results">
+      <div class="dres red"><div class="lbl">α (tipo I)</div><div class="val" id="ab-alpha">—</div></div>
+      <div class="dres amb"><div class="lbl">β (tipo II)</div><div class="val" id="ab-beta">—</div></div>
+      <div class="dres grn"><div class="lbl">Potencia (1 − β)</div><div class="val" id="ab-pow">—</div></div>
+    </div>
+    <div class="dcalc-read"><strong>Qué observar:</strong> reducir α (ser más exigente contra falsos positivos) amplía β si nada más cambia: los dos errores negocian entre sí. La salida honesta no es sacrificar uno, sino <strong>aumentar n o reducir la variabilidad</strong>: ambas estrechan las curvas y elevan la potencia sin tocar α.</div>
+  </div>
+
+  <!-- EJERCICIO 6 -->
+  <div class="exercise">
+    <div class="exercise-num">Ejercicio 6 · en clase</div>
+    <div class="exercise-title">Errores con rostro profesional</div>
+    <p class="exercise-instructions">Traduzca los errores tipo I y II a cada contexto profesional y razone su costo.</p>
+    <div id="quiz-errores"></div>
+  </div>
+</section>
+
+<!-- ============ TALLER ============ -->
+<section class="section" id="taller">
+  <div class="section-eyebrow">Taller práctico · sesión en vivo · ~120 min</div>
+  <h2 class="section-title">Caso NexoRetail 2026 · <em>Auditar dos promesas</em> con una muestra</h2>
+  <p class="section-lead">
+    NexoRetail es una plataforma de e-commerce que procesa miles de pedidos al mes en dos canales (App y Web) y tres regiones. La empresa se comprometió públicamente con dos promesas de servicio. La dirección quiere saber si se cumplen — pero auditar los miles de pedidos del periodo es inviable: BI extrajo una <strong>muestra aleatoria de 200 pedidos</strong> y sobre ella deberá pronunciarse usted.
+  </p>
+
+  <div class="dual-grid">
+    <div class="callout"><div class="callout-title">Promesa 1 · sobre la media</div><p>El tiempo medio de entrega de la población de pedidos <strong>no supera las 48 horas</strong>.</p></div>
+    <div class="callout"><div class="callout-title">Promesa 2 · sobre la proporción</div><p>Al menos el <strong>90 %</strong> de los pedidos de la población se entrega dentro del plazo.</p></div>
+  </div>
+
+  <div class="concept">
+    <div class="callout-title">Una muestra, no la población</div>
+    <p>La base <span class="mono">NexoRetail_Muestra_2026</span> contiene 200 pedidos extraídos aleatoriamente de la población completa. Este matiz lo cambia todo: la media que usted calcule será un estadístico (x̄), no el parámetro μ; la proporción será p̂, no π. <strong>Toda la sesión consiste en tender el puente entre ambas.</strong> Herramientas: Claude AI (cálculo e interpretación) y Julius AI (ejecución en R). Modalidad: Aprendizaje Basado en Problemas, seis momentos secuenciales.</p>
+  </div>
+
+  <h3 class="subsection">Variables de la muestra</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Campo</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">id_pedido</td><td>Identificador único del pedido (NX-00001 …)</td></tr>
+        <tr><td class="mono">canal</td><td>Canal de compra: App, Web</td></tr>
+        <tr><td class="mono">region</td><td>Región de entrega: Norte, Centro, Sur</td></tr>
+        <tr><td class="mono">categoria</td><td>Categoría del producto: Electrónica, Hogar, Moda, Belleza</td></tr>
+        <tr><td class="mono">tiempo_entrega_hrs</td><td>Horas transcurridas hasta la entrega (continua)</td></tr>
+        <tr><td class="mono">entrega_a_tiempo</td><td>1 si se entregó dentro de las 48 hrs del SLA; 0 si no (binaria)</td></tr>
+        <tr><td class="mono">monto_total</td><td>Monto del pedido (MXN)</td></tr>
+        <tr><td class="mono">satisfaccion</td><td>Satisfacción del cliente (escala 1 a 5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MOMENTO 1 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 1 · Distinguir muestra y población</span><span class="m-time">15 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Antes de calcular nada, fije con precisión el vocabulario inferencial. Este momento parece elemental y es el que evita la mayoría de los errores posteriores.</p>
+    <ul>
+      <li>Identifique, para este caso, cuál es la <strong>población</strong>, cuál la <strong>muestra</strong> y cuál la <strong>unidad de análisis</strong>.</li>
+      <li>Calcule la estimación puntual del tiempo medio de entrega (x̄) y de la proporción de entregas a tiempo (p̂) sobre los 200 pedidos.</li>
+      <li>Escriba, para cada una, el símbolo del estadístico y el símbolo del parámetro que quiere conocer. Explique en una frase por qué no son lo mismo.</li>
+      <li>Calcule el error estándar de cada estimación e interprete qué mide (precisión de la estimación, no dispersión de los pedidos).</li>
+    </ul>
+    <div class="prompt-block">
+      <div class="prompt-block-title">Prompt sugerido · Estimación puntual</div>
+      <div class="prompt-row"><span class="prompt-text mono">Rol: Actúa como estadístico especializado en inferencia para Business Intelligence. Contexto: Tengo una muestra aleatoria de 200 pedidos de una población mucho mayor, con tiempo_entrega_hrs (continua) y entrega_a_tiempo (binaria 1/0). Objetivo: Calcula la estimación puntual de la media del tiempo de entrega y de la proporción de entregas a tiempo, con sus errores estándar. Restricciones: Usa la notación correcta distinguiendo estadísticos (x̄, p̂, s) de parámetros (μ, π, σ). Explica por qué el EE mide precisión de la estimación y no dispersión de los datos. Formato: Tabla con estadístico, valor, error estándar y el parámetro que estima.</span></div>
+    </div>
+    <div class="worksheet">
+      <h6>Anote sus resultados</h6>
+      <textarea rows="4" placeholder="Población: …  ·  Muestra: …
+x̄ = ____ hrs (estima el parámetro ____)  ·  p̂ = ____ (estima ____)
+EE de la media: ____  ·  EE de la proporción: ____
+¿Por qué x̄ ≠ μ?: …"></textarea>
+    </div>
+  </div>
+
+  <!-- MOMENTO 2 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 2 · Intervalo de confianza para la media</span><span class="m-time">25 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Convierta la estimación puntual en una estimación por intervalos, que comunica la incertidumbre.</p>
+    <ul>
+      <li>Construya el IC al 95 % para μ (tiempo de entrega) con la distribución t de Student, n − 1 grados de libertad.</li>
+      <li>Identifique los tres componentes del intervalo y calcule el margen de error.</li>
+      <li>Construya también el IC al 99 % y compárelo. ¿Cuál es más ancho? ¿Qué se gana y qué se pierde al exigir más confianza?</li>
+      <li>Redacte la interpretación correcta del IC del 95 % en una frase, sin la formulación errónea de "hay un 95 % de probabilidad de que μ esté dentro".</li>
+      <li><strong>Pregunta clave:</strong> ¿el valor 48 hrs del SLA cae dentro del intervalo? Guarde esta observación para el Momento 5.</li>
+    </ul>
+    <div class="worksheet">
+      <h6>Anote sus resultados</h6>
+      <textarea rows="4" placeholder="IC 95 % para μ = [ ____ , ____ ] hrs  ·  margen = ± ____
+IC 99 % para μ = [ ____ , ____ ] hrs  ·  ¿más ancho o más estrecho? ____
+¿48 hrs cae dentro del IC 95 %? Sí / No
+Interpretación correcta en una frase: …"></textarea>
+    </div>
+  </div>
+
+  <!-- MOMENTO 3 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 3 · Intervalo de confianza para la proporción</span><span class="m-time">20 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Ahora el parámetro es una proporción: el porcentaje real de entregas dentro del plazo.</p>
+    <ul>
+      <li>Construya el IC al 95 % para π (entregas a tiempo) con la aproximación normal.</li>
+      <li>Verifique las condiciones de la aproximación (muestra suficiente; proporción lejos de 0 y 1).</li>
+      <li>Exprese el margen de error en puntos porcentuales, como se reporta en encuestas.</li>
+      <li>Compare el intervalo con la meta del 90 %. ¿Qué observa? Contraste con el Momento 2.</li>
+    </ul>
+    <div class="worksheet">
+      <h6>Anote sus resultados</h6>
+      <textarea rows="4" placeholder="p̂ = ____  ·  IC 95 % para π = [ ____ , ____ ]
+Margen de error = ± ____ puntos porcentuales
+¿La meta de 90 % cae dentro del intervalo? Sí / No
+Lectura de negocio: …"></textarea>
+    </div>
+  </div>
+
+  <!-- MOMENTO 4 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 4 · Consistencia en acción</span><span class="m-time">20 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Compruebe empíricamente por qué un estimador consistente mejora al crecer la muestra — y por qué n es la palanca central del diseño.</p>
+    <ul>
+      <li>Extraiga submuestras aleatorias de n = 20, 50 y 100, y use además la muestra completa de n = 200.</li>
+      <li>Para cada tamaño, calcule la media, el error estándar y la amplitud del IC al 95 %.</li>
+      <li>Complete la tabla y observe el patrón: ¿qué le ocurre a la amplitud del intervalo conforme crece n? ¿Cuánto habría que multiplicar n para reducirla a la mitad?</li>
+      <li>Discuta las otras dos propiedades: ¿por qué x̄ es insesgado? ¿Por qué es más eficiente que la mediana en una distribución simétrica?</li>
+    </ul>
+    <div class="worksheet">
+      <h6>Complete la tabla</h6>
+      <textarea rows="5" placeholder="n = 20  → x̄ = ____ · EE = ____ · amplitud IC = ____
+n = 50  → x̄ = ____ · EE = ____ · amplitud IC = ____
+n = 100 → x̄ = ____ · EE = ____ · amplitud IC = ____
+n = 200 → x̄ = ____ · EE = ____ · amplitud IC = ____
+Al crecer n, la amplitud: aumenta / disminuye / no cambia"></textarea>
+    </div>
+    <div class="note" style="margin-top:14px;">
+      <div class="callout-title">Puede apoyarse en los simuladores de esta guía</div>
+      <p>El simulador de la distribución muestral y la lluvia de intervalos reproducen exactamente este fenómeno: mueva el deslizador de n y observe la amplitud.</p>
+    </div>
+  </div>
+
+  <!-- MOMENTO 5 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 5 · Plantear las hipótesis del contraste</span><span class="m-time">25 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Traduzca las dos promesas en hipótesis formales. En esta sesión <strong>no se ejecuta la prueba</strong> —eso corresponde a las unidades siguientes—; se plantea correctamente el contraste, que es la decisión de más consecuencias.</p>
+    <ul>
+      <li><strong>5A ·</strong> Para cada pregunta, identifique el objetivo del contraste: (1) ¿El tiempo medio de entrega poblacional difiere de las 48 hrs comprometidas? (2) ¿La proporción de entregas a tiempo difiere del 90 % prometido? (3) ¿El tiempo medio difiere entre el canal App y el canal Web?</li>
+      <li><strong>5B ·</strong> Escriba formalmente H₀ y H₁ de cada pregunta, siempre sobre parámetros poblacionales (μ, π), nunca sobre x̄ o p̂.</li>
+      <li>Justifique por qué los tres contrastes deben plantearse como bilaterales y qué exigiría uno unilateral.</li>
+      <li>Fije el nivel α y explique por qué debe declararse antes de analizar.</li>
+    </ul>
+    <div class="prompt-block">
+      <div class="prompt-block-title">Prompt sugerido · Planteamiento del contraste</div>
+      <div class="prompt-row"><span class="prompt-text mono">Rol: Actúa como asesor metodológico en inferencia estadística. Contexto: NexoRetail promete 48 hrs de tiempo medio y 90 % de entregas a tiempo; tengo una muestra de 200 pedidos y quiero además comparar el tiempo entre App y Web. Objetivo: Para cada pregunta, identifica el objetivo del contraste, plantea H₀ y H₁ sobre parámetros poblacionales e indica si es bilateral. Restricciones: Nunca sobre x̄ o p̂. Justifica la bilateralidad. Propón un α y explica por qué se fija antes de ver los datos. NO ejecutes todavía ninguna prueba. Formato: Tabla con pregunta, objetivo, H₀, H₁ y tipo de contraste; más comentario sobre α.</span></div>
+    </div>
+    <div class="worksheet">
+      <h6>Sus hipótesis</h6>
+      <textarea rows="4" placeholder="P1 → H₀: ________  H₁: ________  (bilateral / unilateral)
+P2 → H₀: ________  H₁: ________  (bilateral / unilateral)
+P3 → H₀: ________  H₁: ________  (bilateral / unilateral)
+α elegido: ____ · ¿por qué se fija antes de analizar?: …"></textarea>
+    </div>
+  </div>
+
+  <!-- MOMENTO 6 -->
+  <div class="momento">
+    <div class="m-head"><span class="m-title">Momento 6 · Errores tipo I y II: el costo de equivocarse</span><span class="m-time">20 MIN</span></div>
+    <p style="text-align:left; font-size:14px; color:var(--ink-soft);">Toda decisión inferencial puede fallar de dos maneras. Razone cuál sería más costosa en este contexto de negocio.</p>
+    <ul>
+      <li>Para el contraste de la proporción (H₀: π = 0.90), describa en palabras del negocio qué sería un error tipo I y qué un error tipo II.</li>
+      <li>Decida cuál es más costoso para NexoRetail y justifique. ¿Cómo debería influir en la elección de α?</li>
+      <li>Defina la potencia (1 − β) del estudio y enumere los cuatro factores que la determinan.</li>
+      <li>Reflexione: si un contraste resultara "no significativo", ¿podría concluirse que la empresa sí cumple la promesa?</li>
+    </ul>
+    <div class="worksheet">
+      <h6>Su razonamiento</h6>
+      <textarea rows="5" placeholder="Error tipo I en este caso: …
+Error tipo II en este caso: …
+¿Cuál es más costoso y por qué?: …
+Potencia (1 − β): ____ · cuatro factores: …
+¿'No significativo' prueba que la empresa cumple? Sí / No, porque …"></textarea>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>Cierre de la sesión · La revelación: esta base tiene una particularidad que el docente revelará al final. La población completa existe y sus parámetros reales son conocidos — algo que jamás ocurre en la práctica, pero que aquí permitirá hacer algo extraordinario: comprobar si el método funcionó.</p>
+    <div class="pull-quote-attr">— Cada equipo verificará si su intervalo capturó los valores verdaderos de μ y π</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Preguntas de cierre para la discusión grupal</div>
+    <p>(1) ¿Su intervalo del 95 % para la media capturó el valor real de μ? (2) ¿Y el de la proporción a π? (3) Si un equipo obtuvo un intervalo que no capturó el parámetro, ¿significa que se equivocó al calcularlo? (4) ¿Qué proporción de los equipos del grupo debería, en teoría, haber fallado? (5) ¿Qué habría pasado con la amplitud de los intervalos si la muestra hubiera sido de 1,000 pedidos en lugar de 200?</p>
+    <p style="margin-top:8px;">Al terminar los seis momentos habrá recorrido el andamiaje completo de la inferencia: es el mismo flujo que aplicará sobre su propia base en el <strong>Reto Semanal 8</strong>. La sesión funciona como ensayo guiado del reto evaluable.</p>
+  </div>
+</section>
+
+<!-- ============ ÉTICA ============ -->
+<section class="section" id="etica">
+  <div class="section-eyebrow">Transversal al programa</div>
+  <h2 class="section-title">Ética estadística y <em>uso responsable</em> de la IA</h2>
+  <p class="section-lead">
+    La inferencia es el terreno donde el lenguaje técnico más se presta al abuso: confianza, significación y error tienen un sentido técnico preciso que casi nunca coincide con el coloquial. Seis principios, en coherencia con las directrices de la ASA sobre valores p y significación.
+  </p>
+  <div class="dual-grid">
+    <div class="callout"><div class="callout-title">1 · Reportar la incertidumbre, no solo la estimación</div><p>Toda estimación puntual se acompaña de su intervalo o su error estándar. Cifras desnudas transmiten una falsa exactitud.</p></div>
+    <div class="callout"><div class="callout-title">2 · Interpretar bien el intervalo</div><p>La confianza se refiere al procedimiento repetido, no a la probabilidad de que el parámetro esté en el intervalo obtenido.</p></div>
+    <div class="callout"><div class="callout-title">3 · Fijar alfa antes de analizar</div><p>Se declara en el diseño y se respeta, aunque el resultado decepcione. Ajustarlo después, o probar análisis hasta que uno "salga", invalida la interpretación probabilística.</p></div>
+    <div class="callout"><div class="callout-title">4 · Significación ≠ relevancia práctica</div><p>Un p pequeño indica que el efecto es distinguible del azar, no que importe. Reportar el tamaño del efecto y su intervalo es obligatorio.</p></div>
+    <div class="callout"><div class="callout-title">5 · Ausencia de evidencia ≠ evidencia de ausencia</div><p>Un estudio sin diferencias significativas debe reportar su potencia y el intervalo del efecto; sin ellos, la conclusión negativa es ininterpretable.</p></div>
+    <div class="callout"><div class="callout-title">6 · Supervisar la inferencia de la IA</div><p>Claude y Julius redactan interpretaciones que pueden ser sutilmente incorrectas. Verificar supuestos, tipo de contraste y conclusión es responsabilidad de quien firma.</p></div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="section" id="cierre">
+  <div class="section-eyebrow">Síntesis de la sesión</div>
+  <h2 class="section-title">Lo esencial en <em>una pantalla</em></h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Concepto</th><th>Qué es</th><th>La clave para no equivocarse</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Parámetro vs estadístico</strong></td><td>μ, π (población, desconocidos) vs x̄, p̂ (muestra, conocidos)</td><td>Se hipotetiza sobre parámetros, jamás sobre estadísticos</td></tr>
+        <tr><td><strong>Error estándar</strong></td><td>Dispersión de la distribución muestral (σ/√n)</td><td>Mide precisión de la estimación, no dispersión de los datos</td></tr>
+        <tr><td><strong>IC para media / proporción</strong></td><td>Estimación ± (valor crítico × EE)</td><td>La confianza describe al procedimiento repetido</td></tr>
+        <tr><td><strong>H₀ y H₁</strong></td><td>No efecto (incluye la igualdad) vs efecto</td><td>Bilateral por defecto; α se fija antes de ver los datos</td></tr>
+        <tr><td><strong>Errores I y II</strong></td><td>Falso positivo (α) y falso negativo (β)</td><td>Negocian entre sí; la salida honesta es aumentar n</td></tr>
+        <tr><td><strong>Potencia (1 − β)</strong></td><td>Capacidad de detectar un efecto real</td><td>"No significativo" no prueba que no haya efecto</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pull-quote">
+    <p>La promesa de la estadística inferencial es modesta, honesta y verificable: no que cada intervalo acierte, sino que el procedimiento acierta el 95 % de las veces cuando se aplica correctamente.</p>
+    <div class="pull-quote-attr">— Manual del Estudiante · Módulo III · Unidad 5</div>
+  </div>
+</section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" id="footer-logo" alt="IEFPI" />
+          <div class="footer-brand-text">
+            <div class="footer-brand-name">IEFPI</div>
+            <div class="footer-brand-tag">Instituto en Educación y Formación Profesional Integral</div>
+          </div>
+        </div>
+        <p class="footer-desc">Diplomado 021-26 · Estadística y Análisis de Datos con Inteligencia Artificial. Módulo III · Unidad 5: Introducción a la estadística inferencial. Recurso didáctico de clase síncrona.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Unidad 5 · Contenido</h4>
+        <ul>
+          <li><a href="#muestreo">Distribución muestral</a></li>
+          <li><a href="#estimacion">Estimación de parámetros</a></li>
+          <li><a href="#intervalos">Intervalos de confianza</a></li>
+          <li><a href="#hipotesis">Prueba de hipótesis</a></li>
+          <li><a href="#taller">Taller · NexoRetail</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Diplomado 021-26</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a></li>
+          <li>Generación 2026-1</li>
+          <li>Copilotos: Claude AI · Julius AI</li>
+          <li>Ciudad de México · México</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        Docente titular · Mtro. José Luis Flores Compadre<br/>
+        Referencias clave · ASA (2022) · Moore, McCabe &amp; Craig (2021) · Field (2018) · Triola (2018)<br/>
+        © 2026 Instituto en Educación y Formación Profesional Integral · <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const IEFPI_LOGO = "data:image/png;base64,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";
+document.getElementById('topbar-logo').src = IEFPI_LOGO;
+document.getElementById('footer-logo').src = IEFPI_LOGO;
+</script>
+
+<script>
+/* ================= UTILIDADES ESTADÍSTICAS ================= */
+function fmt(x,d=2){ if(x===undefined||isNaN(x)) return '—'; return Number(x).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:0}); }
+/* Inversa de la normal estándar (Acklam) */
+function zInv(p){
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425;
+  let q,r;
+  if(p<pl){ q=Math.sqrt(-2*Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p<=1-pl){ q=p-0.5; r=q*q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  q=Math.sqrt(-2*Math.log(1-p));
+  return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+}
+/* Cuantil t de Student (expansión asintótica de Cornish-Fisher; buena para df >= 3) */
+function tInv(p, df){
+  const z=zInv(p);
+  const g1=(z**3+z)/4, g2=(5*z**5+16*z**3+3*z)/96, g3=(3*z**7+19*z**5+17*z**3-15*z)/384, g4=(79*z**9+776*z**7+1482*z**5-1920*z**3-945*z)/92160;
+  return z + g1/df + g2/df**2 + g3/df**3 + g4/df**4;
+}
+/* CDF normal estándar */
+function phi(x){ return 0.5*(1+erf(x/Math.SQRT2)); }
+function erf(x){ const s=x<0?-1:1; x=Math.abs(x);
+  const t=1/(1+0.3275911*x);
+  const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return s*y; }
+/* Normal aleatoria (Box-Muller) */
+function randn(){ let u=0,v=0; while(u===0)u=Math.random(); while(v===0)v=Math.random();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function card(lbl,cls,val){ return `<div class="dres ${cls}"><div class="lbl">${lbl}</div><div class="val">${val}</div></div>`; }
+
+/* ================= SIMULADOR 1: DISTRIBUCIÓN MUESTRAL ================= */
+const DM = { mu:48, sigma:14, means:[] };
+function dmReset(keepN){
+  DM.means=[];
+  document.getElementById('dm-n-val').textContent=document.getElementById('dm-n').value;
+  dmUpdate();
+}
+function dmSample(k){
+  const n=Number(document.getElementById('dm-n').value);
+  for(let j=0;j<k;j++){
+    let s=0; for(let i=0;i<n;i++) s+=DM.mu+DM.sigma*randn();
+    DM.means.push(s/n);
+  }
+  dmUpdate();
+}
+function dmUpdate(){
+  const n=Number(document.getElementById('dm-n').value);
+  const m=DM.means;
+  document.getElementById('dm-count').textContent=m.length;
+  document.getElementById('dm-ee-teo').textContent=fmt(DM.sigma/Math.sqrt(n));
+  if(m.length>1){
+    const mm=m.reduce((a,b)=>a+b,0)/m.length;
+    const sd=Math.sqrt(m.reduce((a,b)=>a+(b-mm)**2,0)/(m.length-1));
+    document.getElementById('dm-mm').textContent=fmt(mm);
+    document.getElementById('dm-ee-obs').textContent=fmt(sd);
+  } else {
+    document.getElementById('dm-mm').textContent=m.length?fmt(m[0]):'—';
+    document.getElementById('dm-ee-obs').textContent='—';
+  }
+  // histograma
+  const svg=document.getElementById('dm-svg');
+  const W=640,H=260,pad=36, lo=DM.mu-12, hi=DM.mu+12, nb=40;
+  const bins=new Array(nb).fill(0);
+  m.forEach(x=>{ if(x>=lo&&x<hi){ bins[Math.floor((x-lo)/(hi-lo)*nb)]++; } });
+  const mx=Math.max(1,...bins);
+  let bars='';
+  const bw=(W-2*pad)/nb;
+  bins.forEach((b,i)=>{
+    const h=(b/mx)*(H-60);
+    bars+=`<rect x="${pad+i*bw}" y="${H-30-h}" width="${bw-1}" height="${h}" fill="#2E75B6" opacity="0.75"/>`;
+  });
+  const muX=pad+(DM.mu-lo)/(hi-lo)*(W-2*pad);
+  svg.innerHTML=`${bars}
+    <line x1="${pad}" y1="${H-30}" x2="${W-pad}" y2="${H-30}" stroke="#BDD0E0"/>
+    <line x1="${muX}" y1="16" x2="${muX}" y2="${H-30}" stroke="#C8923D" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="${muX}" y="12" fill="#A06E1F" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">μ = 48</text>
+    <text x="${pad}" y="${H-10}" fill="#5F5E5A" font-size="11" font-family="JetBrains Mono, monospace">${lo}</text>
+    <text x="${W-pad}" y="${H-10}" fill="#5F5E5A" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">${hi}</text>
+    <text x="${W-pad}" y="20" fill="#5F5E5A" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">medias muestrales (hrs)</text>`;
+}
+
+/* ================= CALCULADORA IC MEDIA ================= */
+function calcICM(){
+  const xb=Number(document.getElementById('icm-xbar').value);
+  const s=Number(document.getElementById('icm-s').value);
+  const n=Number(document.getElementById('icm-n').value);
+  const conf=Number(document.getElementById('icm-conf').value);
+  if(!(n>1)||!(s>0)){ return; }
+  const ee=s/Math.sqrt(n);
+  const t=tInv(1-(1-conf)/2, n-1);
+  const me=t*ee, lo=xb-me, hi=xb+me;
+  document.getElementById('icm-out').innerHTML =
+    card('Error estándar','',fmt(ee,3)) + card('Valor crítico t','',fmt(t,3)) +
+    card('Margen de error','amb','± '+fmt(me)) + card('Límite inferior','grn',fmt(lo)) + card('Límite superior','grn',fmt(hi));
+  const r=document.getElementById('icm-read');
+  r.innerHTML=`<strong>IC ${Math.round(conf*100)} % para μ = [ ${fmt(lo)} , ${fmt(hi)} ]</strong>. Interpretación correcta: si repitiéramos el muestreo, alrededor del ${Math.round(conf*100)} % de los intervalos así construidos contendrían la media poblacional real. ${ (48>=lo&&48<=hi) ? 'Observe: el valor de referencia <strong>48 hrs cae dentro</strong> del intervalo — es un valor plausible para μ.' : 'El valor de referencia <strong>48 hrs queda fuera</strong> del intervalo — no es un valor plausible para μ a este nivel de confianza.' }`;
+  r.style.display='block';
+}
+
+/* ================= CALCULADORA IC PROPORCIÓN ================= */
+function calcICP(){
+  const x=Number(document.getElementById('icp-x').value);
+  const n=Number(document.getElementById('icp-n').value);
+  const conf=Number(document.getElementById('icp-conf').value);
+  if(!(n>1)||x<0||x>n){ return; }
+  const p=x/n, ee=Math.sqrt(p*(1-p)/n);
+  const z=zInv(1-(1-conf)/2);
+  const me=z*ee, lo=Math.max(0,p-me), hi=Math.min(1,p+me);
+  const okApprox = n*p>=10 && n*(1-p)>=10;
+  document.getElementById('icp-out').innerHTML =
+    card('p̂','acc',fmt(p*100,1)+' %') + card('Error estándar','',fmt(ee,4)) +
+    card('Valor crítico z','',fmt(z,3)) + card('Margen de error','amb','± '+fmt(me*100,1)+' pp') +
+    card('IC inferior','grn',fmt(lo*100,1)+' %') + card('IC superior','grn',fmt(hi*100,1)+' %');
+  const r=document.getElementById('icp-read');
+  r.innerHTML=`<strong>IC ${Math.round(conf*100)} % para π = [ ${fmt(lo*100,1)} % , ${fmt(hi*100,1)} % ]</strong>, margen de ±${fmt(me*100,1)} puntos porcentuales. Condiciones de la aproximación normal: n·p̂ = ${fmt(n*p,0)} y n·(1−p̂) = ${fmt(n*(1-p),0)} ${okApprox?'(ambas ≥ 10: la aproximación es válida).':'(<strong>alguna &lt; 10: la aproximación normal es dudosa</strong>).'} ${ (0.90>=lo&&0.90<=hi) ? 'La meta del 90 % cae <strong>dentro</strong> del intervalo.' : 'La meta del <strong>90 % queda fuera</strong> del intervalo — compare con lo que ocurrió con el SLA de 48 hrs en la media.' }`;
+  r.style.display='block';
+}
+
+/* ================= SIMULADOR: LLUVIA DE INTERVALOS ================= */
+function lluvia(){
+  const conf=Number(document.getElementById('ll-conf').value)/100;
+  const n=Number(document.getElementById('ll-n').value);
+  const mu=48, sigma=14, K=60;
+  const t=tInv(1-(1-conf)/2, n-1);
+  const svg=document.getElementById('ll-svg');
+  const W=640,H=300,pad=36, lo=mu-14, hi=mu+14;
+  const X=v=>pad+(v-lo)/(hi-lo)*(W-2*pad);
+  let out='', hits=0;
+  for(let k=0;k<K;k++){
+    let s=0, ss=0;
+    const vals=[];
+    for(let i=0;i<n;i++){ const v=mu+sigma*randn(); vals.push(v); s+=v; }
+    const xb=s/n;
+    const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-xb)**2,0)/(n-1));
+    const me=t*sd/Math.sqrt(n);
+    const captured = (mu>=xb-me && mu<=xb+me);
+    if(captured) hits++;
+    const y=18+k*(H-40)/K;
+    const col=captured?'#2E75B6':'#9C2B22';
+    out+=`<line x1="${X(xb-me)}" y1="${y}" x2="${X(xb+me)}" y2="${y}" stroke="${col}" stroke-width="3" opacity="${captured?0.55:0.95}"/>
+          <circle cx="${X(xb)}" cy="${y}" r="2.2" fill="${col}"/>`;
+  }
+  svg.innerHTML=`${out}
+    <line x1="${X(mu)}" y1="8" x2="${X(mu)}" y2="${H-14}" stroke="#C8923D" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="${X(mu)}" y="${H-2}" fill="#A06E1F" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">μ = 48</text>`;
+  document.getElementById('ll-hit').textContent=hits;
+  document.getElementById('ll-miss').textContent=K-hits;
+  document.getElementById('ll-pct').textContent=fmt(hits/K*100,1)+' %';
+}
+
+/* ================= SIMULADOR ALFA / BETA ================= */
+function drawAB(){
+  const a=Number(document.getElementById('ab-a').value);
+  const d=Number(document.getElementById('ab-d').value);
+  const n=Number(document.getElementById('ab-n').value);
+  document.getElementById('ab-a-val').textContent=a.toFixed(2);
+  document.getElementById('ab-d-val').textContent=d.toFixed(1)+' EE';
+  document.getElementById('ab-n-val').textContent=n;
+  // Escala: EE base con n0=50; el efecto d está en unidades de EE base. Al crecer n, el EE se reduce.
+  const scale=Math.sqrt(50/n); // ancho relativo de las curvas
+  const zc=zInv(1-a/2);        // umbral bilateral (cola derecha mostrada)
+  const shift=d/scale;          // efecto en unidades del EE actual
+  // beta = P(no rechazar | H1) ≈ Phi(zc - shift) - Phi(-zc - shift)
+  const beta=Math.max(0,Math.min(1,phi(zc-shift)-phi(-zc-shift)));
+  const pow=1-beta;
+  document.getElementById('ab-alpha').textContent=a.toFixed(2);
+  document.getElementById('ab-beta').textContent=beta.toFixed(2);
+  document.getElementById('ab-pow').textContent=pow.toFixed(2);
+  // Dibujo: eje z de -4 a 4+shiftmax
+  const W=640,H=260,pad=30, zlo=-4.5, zhi=9;
+  const X=z=>pad+(z-zlo)/(zhi-zlo)*(W-2*pad);
+  const Y=v=>H-30-v*(H-70);
+  function curve(mu){
+    let pts=[]; const N=140;
+    for(let i=0;i<=N;i++){ const z=zlo+(zhi-zlo)*i/N;
+      const y=Math.exp(-0.5*((z-mu)**2)); pts.push([X(z),Y(y)]); }
+    return pts;
+  }
+  function path(pts){ return 'M '+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L '); }
+  function area(mu, from, to, col, op){
+    let pts=[['M',0]]; let dstr='';
+    const N=80; let first=true;
+    for(let i=0;i<=N;i++){ const z=from+(to-from)*i/N;
+      const y=Math.exp(-0.5*((z-mu)**2));
+      dstr+= (first?'M ':'L ')+X(z).toFixed(1)+' '+Y(y).toFixed(1)+' '; first=false; }
+    dstr+='L '+X(to).toFixed(1)+' '+Y(0)+' L '+X(from).toFixed(1)+' '+Y(0)+' Z';
+    return `<path d="${dstr}" fill="${col}" opacity="${op}" stroke="none"/>`;
+  }
+  const c0=curve(0), c1=curve(shift);
+  const svg=document.getElementById('ab-svg');
+  svg.innerHTML=`
+    ${area(0, zc, zhi, '#9C2B22', 0.35)}
+    ${area(0, zlo, -zc, '#9C2B22', 0.35)}
+    ${area(shift, Math.max(zlo,-zc), Math.min(zc,zhi), '#B5641E', 0.30)}
+    <path d="${path(c0)}" fill="none" stroke="#1F4E79" stroke-width="2.5"/>
+    <path d="${path(c1)}" fill="none" stroke="#C8923D" stroke-width="2.5"/>
+    <line x1="${X(zc)}" y1="14" x2="${X(zc)}" y2="${Y(0)}" stroke="#1A1B1E" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <line x1="${X(-zc)}" y1="14" x2="${X(-zc)}" y2="${Y(0)}" stroke="#1A1B1E" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.5"/>
+    <line x1="${pad}" y1="${Y(0)}" x2="${W-pad}" y2="${Y(0)}" stroke="#BDD0E0"/>
+    <text x="${X(0)}" y="${Y(0)+16}" fill="#1F4E79" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">H₀ verdadera</text>
+    <text x="${X(shift)}" y="${Y(0)+16}" fill="#A06E1F" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">efecto real</text>
+    <text x="${X(zc)+4}" y="24" fill="#1A1B1E" font-size="11" font-family="JetBrains Mono, monospace">umbral</text>
+    <text x="${X(zc)+10}" y="${Y(0)-8}" fill="#9C2B22" font-size="11" font-family="JetBrains Mono, monospace">α/2</text>
+    <text x="${X(Math.min(zc,shift))-34}" y="${Y(0)-8}" fill="#B5641E" font-size="11" font-family="JetBrains Mono, monospace">β</text>`;
+}
+
+/* ================= QUIZZES ================= */
+function montarQuiz(id, preguntas, layout){
+  const cont=document.getElementById(id); if(!cont) return; cont.innerHTML='';
+  preguntas.forEach((q,i)=>{
+    const div=document.createElement('div'); div.className='quiz-item';
+    let opts=`<div class="quiz-opts${layout==='row'?' row':''}">`;
+    q.opciones.forEach(o=>{ opts+=`<button class="quiz-opt" data-correct="${o.correcta}" type="button">${o.texto}</button>`; });
+    opts+='</div>';
+    div.innerHTML=`<p class="quiz-q">${i+1}. ${q.pregunta}</p>${opts}<div class="quiz-fb"></div>`;
+    cont.appendChild(div);
+    div.querySelectorAll('.quiz-opt').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const ok=b.dataset.correct==='true'; const fb=div.querySelector('.quiz-fb');
+        fb.classList.add('show', ok?'right':'wrong');
+        div.querySelectorAll('.quiz-opt').forEach(btn=>{ btn.disabled=true;
+          if(btn.dataset.correct==='true') btn.classList.add('right');
+          else if(btn===b) btn.classList.add('wrong'); });
+        fb.textContent=(ok?'✓ ':'✗ ')+q.explicacion;
+      });
+    });
+  });
+}
+
+montarQuiz('quiz-parametro',[
+  {pregunta:'La media de tiempo de entrega calculada sobre los 200 pedidos de la muestra NexoRetail.',
+   opciones:[{texto:'Parámetro (μ)',correcta:false},{texto:'Estadístico (x̄)',correcta:true}],
+   explicacion:'Se calculó sobre la muestra: es el estadístico x̄, que estima al parámetro desconocido μ.'},
+  {pregunta:'La proporción real de todos los pacientes hipertensos del país que están controlados.',
+   opciones:[{texto:'Parámetro (π)',correcta:true},{texto:'Estadístico (p̂)',correcta:false}],
+   explicacion:'Es una característica de la población completa: el parámetro π, desconocido e inaccesible.'},
+  {pregunta:'Si pudiéramos medir directamente el parámetro poblacional…',
+   opciones:[{texto:'La inferencia sería más precisa',correcta:false},{texto:'No necesitaríamos inferencia',correcta:true},{texto:'El error estándar sería mayor',correcta:false}],
+   explicacion:'La inferencia existe precisamente porque el parámetro es inaccesible. Conocido el parámetro, no hay nada que inferir.'}
+],'row');
+
+montarQuiz('quiz-propiedades',[
+  {pregunta:'La varianza muestral divide entre n − 1 (y no entre n) para lograr esta propiedad.',
+   opciones:[{texto:'Insesgadez',correcta:true},{texto:'Eficiencia',correcta:false},{texto:'Consistencia',correcta:false}],
+   explicacion:'La corrección n − 1 vuelve insesgada a la varianza muestral: en promedio, acierta al parámetro.'},
+  {pregunta:'Entre la media y la mediana como estimadores del centro de una distribución simétrica, la media es preferible porque fluctúa menos de muestra a muestra.',
+   opciones:[{texto:'Insesgadez',correcta:false},{texto:'Eficiencia',correcta:true},{texto:'Consistencia',correcta:false}],
+   explicacion:'Eficiencia: entre estimadores insesgados, gana el de menor varianza muestral.'},
+  {pregunta:'"Invertir en muestras más grandes efectivamente mejora la estimación." Esta garantía la da…',
+   opciones:[{texto:'La insesgadez',correcta:false},{texto:'La eficiencia',correcta:false},{texto:'La consistencia',correcta:true}],
+   explicacion:'Consistencia: el estimador converge al parámetro conforme crece n.'}
+],'row');
+
+montarQuiz('quiz-ic',[
+  {pregunta:'Se obtuvo un IC del 95 % para μ de [44.7, 48.7] hrs. La interpretación correcta es:',
+   opciones:[
+     {texto:'Hay un 95 % de probabilidad de que μ esté entre 44.7 y 48.7',correcta:false},
+     {texto:'Si repitiéramos el muestreo, ~95 % de los intervalos así construidos contendrían a μ',correcta:true},
+     {texto:'El 95 % de los pedidos tarda entre 44.7 y 48.7 hrs',correcta:false}],
+   explicacion:'La confianza describe al procedimiento repetido. μ es fijo; el que varía de muestra en muestra es el intervalo. Y el IC habla de la media, no de los pedidos individuales.'},
+  {pregunta:'Al pasar del 95 % al 99 % de confianza con los mismos datos, el intervalo…',
+   opciones:[{texto:'Se estrecha',correcta:false},{texto:'Se ensancha',correcta:true},{texto:'No cambia',correcta:false}],
+   explicacion:'Más confianza exige un valor crítico mayor: la certeza se paga con precisión.'},
+  {pregunta:'¿Cuánto hay que multiplicar n para reducir la amplitud del intervalo a la mitad?',
+   opciones:[{texto:'× 2',correcta:false},{texto:'× 4',correcta:true},{texto:'× 10',correcta:false}],
+   explicacion:'El EE divide entre √n: cuadruplicar la muestra reduce el intervalo a la mitad.'},
+  {pregunta:'El valor de referencia (48 hrs) cae dentro del IC del 95 % para μ. En términos del contraste bilateral al 5 %, esto anticipa que…',
+   opciones:[{texto:'H₀: μ = 48 no se rechazaría',correcta:true},{texto:'H₀: μ = 48 se rechazaría',correcta:false},{texto:'No hay relación entre IC y contraste',correcta:false}],
+   explicacion:'El IC al 95 % contiene exactamente los valores de μ que un contraste bilateral al 5 % no rechazaría. Son dos caras de la misma moneda.'}
+],'row');
+
+montarQuiz('quiz-objetivo',[
+  {pregunta:'¿El tiempo medio de entrega poblacional difiere de las 48 hrs comprometidas?',
+   opciones:[{texto:'Parámetro fijo',correcta:true},{texto:'Comparación entre grupos',correcta:false},{texto:'Correlación',correcta:false},{texto:'Bondad de ajuste',correcta:false}],
+   explicacion:'Se contrasta un parámetro (μ) contra un valor de referencia fijo (48).'},
+  {pregunta:'¿La presión arterial media difiere entre el grupo con tratamiento nuevo y el grupo control?',
+   opciones:[{texto:'Parámetro fijo',correcta:false},{texto:'Comparación entre grupos',correcta:true},{texto:'Dependencia',correcta:false},{texto:'Predicción',correcta:false}],
+   explicacion:'Se comparan los parámetros de dos grupos entre sí (μ₁ vs μ₂).'},
+  {pregunta:'¿El canal de compra (App/Web) se asocia con que el pedido sea devuelto (sí/no)?',
+   opciones:[{texto:'Correlación',correcta:false},{texto:'Bondad de ajuste',correcta:false},{texto:'Dependencia (asociación)',correcta:true},{texto:'Parámetro fijo',correcta:false}],
+   explicacion:'Dos variables categóricas: se contrasta su independencia (dependencia/asociación).'},
+  {pregunta:'¿A más horas de estudio, mayor calificación final (ambas numéricas)?',
+   opciones:[{texto:'Correlación',correcta:true},{texto:'Dependencia',correcta:false},{texto:'Comparación entre grupos',correcta:false}],
+   explicacion:'Dos variables numéricas que covarían: objetivo de correlación.'},
+  {pregunta:'¿Las calificaciones del grupo siguen una distribución normal?',
+   opciones:[{texto:'Predicción',correcta:false},{texto:'Bondad de ajuste',correcta:true},{texto:'Parámetro fijo',correcta:false}],
+   explicacion:'Se contrasta si los datos se ajustan a una distribución teórica: bondad de ajuste.'},
+  {pregunta:'¿Puede estimarse el monto de compra de un cliente a partir de su tiempo en la app?',
+   opciones:[{texto:'Correlación',correcta:false},{texto:'Predicción',correcta:true},{texto:'Bondad de ajuste',correcta:false}],
+   explicacion:'Se busca predecir Y a partir de X: objetivo de predicción (antesala de la regresión).'}
+],'row');
+
+montarQuiz('quiz-hip',[
+  {pregunta:'Para auditar la promesa del SLA, el planteamiento correcto es:',
+   opciones:[
+     {texto:'H₀: x̄ = 48  vs  H₁: x̄ ≠ 48',correcta:false},
+     {texto:'H₀: μ = 48  vs  H₁: μ ≠ 48',correcta:true},
+     {texto:'H₀: μ ≠ 48  vs  H₁: μ = 48',correcta:false}],
+   explicacion:'Las hipótesis se plantean sobre el parámetro poblacional μ, nunca sobre x̄ (que ya se conoce). Y la igualdad va siempre en H₀.'},
+  {pregunta:'¿Cuál afirmación sobre la hipótesis nula es correcta?',
+   opciones:[
+     {texto:'Es lo que el investigador desea demostrar',correcta:false},
+     {texto:'Afirma no efecto y siempre incluye la igualdad',correcta:true},
+     {texto:'Se acepta como verdadera si p > α',correcta:false}],
+   explicacion:'H₀ es la presunción de "no efecto" e incluye la igualdad. Si no se rechaza, se mantiene — no se "demuestra verdadera".'},
+  {pregunta:'Un analista mira los datos, ve que la media muestral quedó por encima de 48 y entonces decide plantear un contraste unilateral hacia arriba. Esta práctica…',
+   opciones:[
+     {texto:'Es válida: aprovecha la información disponible',correcta:false},
+     {texto:'Es inaceptable: infla artificialmente los falsos positivos',correcta:true},
+     {texto:'Es obligatoria en estudios de negocio',correcta:false}],
+   explicacion:'La direccionalidad debe justificarse ANTES de ver los datos. Decidirla después concentra α donde conviene y falsea la prueba.'},
+  {pregunta:'El nivel α se fija…',
+   opciones:[
+     {texto:'Después de calcular el valor p',correcta:false},
+     {texto:'En el diseño, antes de mirar los datos',correcta:true},
+     {texto:'Según qué resultado convenga reportar',correcta:false}],
+   explicacion:'α se declara antes de analizar y se respeta aunque el resultado decepcione.'}
+],'row');
+
+montarQuiz('quiz-errores',[
+  {pregunta:'P2 · BI: El contraste concluye que NexoRetail incumple el 90 % de entregas, cuando en realidad sí lo cumple. La empresa lanza un costoso plan correctivo innecesario. Esto es…',
+   opciones:[{texto:'Error tipo I (falso positivo)',correcta:true},{texto:'Error tipo II (falso negativo)',correcta:false},{texto:'Decisión correcta',correcta:false}],
+   explicacion:'Se rechazó una H₀ verdadera: falsa alarma, error tipo I, cuya probabilidad es α.'},
+  {pregunta:'P1 · Salud: Un fármaco sí reduce la presión, pero el estudio (con muestra pequeña) concluye "sin diferencias significativas" y el tratamiento se descarta. Esto es…',
+   opciones:[{texto:'Error tipo I',correcta:false},{texto:'Error tipo II (falso negativo)',correcta:true},{texto:'Potencia alta',correcta:false}],
+   explicacion:'No se rechazó una H₀ falsa: el efecto existía pero no se detectó. Probabilidad β; el antídoto es la potencia.'},
+  {pregunta:'P3 · Docencia: Un programa de tutorías no tuvo efecto real, y el estudio correctamente no encontró diferencias. Para poder INTERPRETAR ese resultado negativo, el reporte debe incluir…',
+   opciones:[{texto:'Solo el valor p',correcta:false},{texto:'La potencia del estudio y el intervalo del efecto',correcta:true},{texto:'Únicamente las medias muestrales',correcta:false}],
+   explicacion:'Sin potencia e intervalo del efecto, "no significativo" es ininterpretable: la ausencia de evidencia no es evidencia de ausencia.'},
+  {pregunta:'Si se reduce α de 0.05 a 0.01 sin cambiar nada más, ¿qué ocurre con β?',
+   opciones:[{texto:'Disminuye también',correcta:false},{texto:'Aumenta',correcta:true},{texto:'No cambia',correcta:false}],
+   explicacion:'α y β negocian entre sí: ser más exigente contra falsos positivos aumenta los falsos negativos. La salida honesta es aumentar n.'}
+],'row');
+
+/* ================= INIT ================= */
+dmReset(); calcICM(); calcICP(); lluvia(); drawAB();
+
+/* Scroll-spy */
+const links=[...document.querySelectorAll('.sidenav-list a')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){
+    links.forEach(l=>l.classList.remove('active'));
+    const act=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+    if(act) act.classList.add('active');
+  }});
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
